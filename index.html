@@ -302,26 +302,6 @@
                                             <p id="stat-total-wali" class="text-sm font-bold text-rose-500">0 Murid Dampingan</p>
                                         </div>
                                     </div>
-                                    <!-- Stat 2 -->
-                                    <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100">
-                                        <div class="w-11 h-11 rounded-2xl bg-orange-100 text-orange-500 flex items-center justify-center shrink-0">
-                                            <i data-lucide="users" class="w-5 h-5"></i>
-                                        </div>
-                                        <div class="min-w-0">
-                                            <p class="text-[11px] font-medium text-slate-400">Total Siswa & Kelas</p>
-                                            <p id="stat-total-siswa" class="text-sm font-bold text-slate-800">0 Siswa / 6 Kelas</p>
-                                        </div>
-                                    </div>
-                                    <!-- Stat 3 -->
-                                    <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100">
-                                        <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-500 flex items-center justify-center shrink-0">
-                                            <i data-lucide="heart-handshake" class="w-5 h-5"></i>
-                                        </div>
-                                        <div class="min-w-0">
-                                            <p class="text-[11px] font-medium text-slate-400">Siswa Bimbingan Wali</p>
-                                            <p id="stat-total-wali" class="text-sm font-bold text-rose-500">0 Siswa Dampingan</p>
-                                        </div>
-                                    </div>
                                     <!-- Stat 4 -->
                                     <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-50/80 border border-slate-100">
                                         <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
@@ -1025,16 +1005,34 @@
                         bulan: [
                             { nama: 'Juli 2026', pekan: 3 },
                             { nama: 'Agustus 2026', pekan: 4 },
-                            { nama: 'September 2026', pekan: 5 },
-                            { nama: 'Oktober 2026', pekan: 4 },
+                            { nama: 'September 2026', pekan: 4 },
+                            { nama: 'Oktober 2026', pekan: 5 },
                             { nama: 'November 2026', pekan: 4 },
-                            { nama: 'Desember 2026', pekan: 5 }
+                            { nama: 'Desember 2026', pekan: 3 }
                         ],
                         tidakEfektif: [
-                            { id: 'te1', kegiatan: 'MPLS Ramah', pekan: 1 },
-                            { id: 'te2', kegiatan: 'Asesmen Sumatif Akhir Semester', pekan: 1 },
-                            { id: 'te3', kegiatan: 'Kegiatan Akhir Semester', pekan: 1 },
-                            { id: 'te4', kegiatan: 'Libur Akhir Semester', pekan: 2 }
+                            { id: 'te1', kegiatan: 'Libur Kenaikan Kelas & SPMB', pekan: 2 },
+                            { id: 'te2', kegiatan: 'MPLS Ramah (14–18 Juli 2026)', pekan: 1 },
+                            { id: 'te3', kegiatan: 'Penilaian Sumatif (PSM) Semester Ganjil', pekan: 1 },
+                            { id: 'te4', kegiatan: 'Libur Akhir Semester Satu (21–31 Des 2026)', pekan: 2 }
+                        ]
+                    },
+                    '7_Genap': {
+                        ta: '2026/2027',
+                        jpPerPekan: 4,
+                        bulan: [
+                            { nama: 'Januari 2027', pekan: 4 },
+                            { nama: 'Februari 2027', pekan: 4 },
+                            { nama: 'Maret 2027', pekan: 3 },
+                            { nama: 'April 2027', pekan: 4 },
+                            { nama: 'Mei 2027', pekan: 4 },
+                            { nama: 'Juni 2027', pekan: 3 }
+                        ],
+                        tidakEfektif: [
+                            { id: 'teg1', kegiatan: 'Pesantren Ramadhan (9–11 Feb 2027)', pekan: 1 },
+                            { id: 'teg2', kegiatan: 'Libur Idul Fitri (4–12 Mar 2027)', pekan: 2 },
+                            { id: 'teg3', kegiatan: 'Penilaian Sumatif (PSM) Semester Genap', pekan: 1 },
+                            { id: 'teg4', kegiatan: 'Libur Akhir Semester Dua (21–30 Jun 2027)', pekan: 2 }
                         ]
                     }
                 },
@@ -1052,7 +1050,32 @@
                     [td]: [
                         { id: 'ce1', title: 'KBM Matematika VII-A & VIII-A', category: 'Mengajar', note: 'Bawa lembar LKPD Bab 2' },
                         { id: 'ce2', title: 'Rapat Koordinasi Kurikulum', category: 'Rapat/Dinas', note: 'Ruang Guru pukul 13:00 WITA' }
-                    ]
+                    ],
+                    '2026-07-13': [{ id: 'kd_a1', title: 'Awal Masuk Sekolah (Semester Ganjil)', category: 'Kegiatan Sekolah', note: 'Kaldik Kota Baubau 2026/2027' }],
+                    '2026-07-14': [{ id: 'kd_mpls1', title: 'MPLS Ramah (14–18 Juli)', category: 'Kegiatan Sekolah', note: 'Masa Pengenalan Lingkungan Sekolah' }],
+                    '2026-08-17': [{ id: 'kd_ln1', title: 'HUT Kemerdekaan RI (LN)', category: 'Pribadi', note: 'Hari Libur Nasional' }],
+                    '2026-08-25': [{ id: 'kd_ln2', title: 'Maulid Nabi Muhammad SAW (LN)', category: 'Pribadi', note: 'Hari Libur Nasional' }],
+                    '2026-12-07': [{ id: 'kd_psm1', title: 'Penilaian Sumatif Semester Ganjil (7–12 Des)', category: 'Asesmen/Ujian', note: 'PSM Semester Satu' }],
+                    '2026-12-19': [{ id: 'kd_pr1', title: 'Penyerahan Rapor Semester Ganjil (PR1)', category: 'Kegiatan Sekolah', note: 'Kaldik Kota Baubau 2026/2027' }],
+                    '2026-12-21': [{ id: 'kd_ls1', title: 'Libur Akhir Semester Satu (21–31 Des)', category: 'Pribadi', note: 'LS1' }],
+                    '2026-12-25': [{ id: 'kd_ln3', title: 'Hari Natal (LN)', category: 'Pribadi', note: 'Hari Libur Nasional' }],
+                    '2026-12-26': [{ id: 'kd_cb1', title: 'Cuti Bersama Hari Natal (CB)', category: 'Pribadi', note: 'Cuti Bersama' }],
+                    '2027-01-01': [{ id: 'kd_ln4', title: 'Tahun Baru Masehi (LN)', category: 'Pribadi', note: 'Hari Libur Nasional' }],
+                    '2027-01-04': [{ id: 'kd_a2', title: 'Awal Masuk Sekolah (Semester Genap)', category: 'Kegiatan Sekolah', note: 'A-2' }],
+                    '2027-01-05': [{ id: 'kd_ln5', title: 'Isra Mi\'raj (LN)', category: 'Pribadi', note: 'Hari Libur Nasional' }],
+                    '2027-02-06': [{ id: 'kd_ln6', title: 'Tahun Baru Imlek (LN)', category: 'Pribadi', note: 'Hari Libur Nasional' }],
+                    '2027-02-08': [{ id: 'kd_lap', title: 'Libur Awal Puasa (L-AP)', category: 'Pribadi', note: 'Kaldik Kota Baubau 2026/2027' }],
+                    '2027-02-09': [{ id: 'kd_pr', title: 'Pesantren Ramadhan (9–11 Feb)', category: 'Kegiatan Sekolah', note: 'PR' }],
+                    '2027-03-04': [{ id: 'kd_lif', title: 'Libur Idul Fitri (4–12 Mar)', category: 'Pribadi', note: 'L-IF' }],
+                    '2027-03-26': [{ id: 'kd_ln7', title: 'Jumat Agung (LN)', category: 'Pribadi', note: 'Hari Libur Nasional' }],
+                    '2027-05-01': [{ id: 'kd_ln8', title: 'Hari Buruh (LN)', category: 'Pribadi', note: 'Hari Libur Nasional' }],
+                    '2027-05-06': [{ id: 'kd_ln9', title: 'Kenaikan Isa Almasih (LN)', category: 'Pribadi', note: 'Hari Libur Nasional' }],
+                    '2027-05-17': [{ id: 'kd_lia', title: 'Libur Hari Raya Idul Adha (L-IA)', category: 'Pribadi', note: 'Hari Libur Nasional' }],
+                    '2027-05-20': [{ id: 'kd_ln10', title: 'Hari Raya Waisak (LN)', category: 'Pribadi', note: 'Hari Libur Nasional' }],
+                    '2027-06-01': [{ id: 'kd_ln11', title: 'Hari Lahir Pancasila (LN)', category: 'Pribadi', note: 'Hari Libur Nasional' }],
+                    '2027-06-07': [{ id: 'kd_psm2', title: 'Penilaian Sumatif Semester Genap (7–11 Jun)', category: 'Asesmen/Ujian', note: 'PSM Semester Dua' }],
+                    '2027-06-19': [{ id: 'kd_pr2', title: 'Penyerahan Rapor Semester Genap (PR2)', category: 'Kegiatan Sekolah', note: 'Kaldik Kota Baubau 2026/2027' }],
+                    '2027-06-21': [{ id: 'kd_ls2', title: 'Libur Akhir Semester Dua (21–30 Jun)', category: 'Pribadi', note: 'LS2' }]
                 },
                 jadwal: [
                     { id: 'jd1', hari: 'Senin', jamMulai: '07:30', jamKe: 'Jam 1 - 2', kelas: 'VII-A', mapel: 'Matematika', ruang: 'R. VII-A' },
@@ -2057,66 +2080,137 @@
             downloadExcel(header, rows, `Rekap_Presensi_${cls}_SMPN14Baubau.xls`, `Rekap Presensi Kelas ${cls}`);
         }
 
-        function deleteStudent(sid) {
-            appData.students[appData.activeClass] = appData.students[appData.activeClass].filter(s => s.id !== sid);
-            saveData();
-            renderPresensi();
-            showToast('Data siswa dihapus', 'info');
-        }
-
-        function exportPresensiCSV() {
-            const cls = appData.activeClass;
-            const students = appData.students[cls] || [];
-            if (currentPresensiSub === 'rekap') {
-                const yearNum = Number(document.getElementById('rekap-year')?.value) || 2027;
-                const sem = document.getElementById('rekap-semester')?.value || 'Genap';
-                const months = getSemesterMonths(sem, yearNum);
-                let csv = `No,Nama Siswa,Kelas,${months.map(m => `${m.label}_H,${m.label}_S,${m.label}_I,${m.label}_A`).join(',')},Total_H,Total_S,Total_I,Total_A,Persentase_Hadir\n`;
-                students.forEach((s, i) => {
-                    let totH = 0, totS = 0, totI = 0, totA = 0;
-                    const mVals = months.map(m => {
-                        let h = 0, sk = 0, ii = 0, a = 0;
-                        Object.keys(appData.attendance).forEach(dk => {
-                            if (dk.startsWith(m.key)) {
-                                const st = appData.attendance[dk][s.id];
-                                if (st === 'H') h++;
-                                if (st === 'S') sk++;
-                                if (st === 'I') ii++;
-                                if (st === 'A') a++;
-                            }
-                        });
-                        totH += h; totS += sk; totI += ii; totA += a;
-                        return `${h},${sk},${ii},${a}`;
-                    });
-                    const total = totH + totS + totI + totA;
-                    const pct = total ? ((totH / total) * 100).toFixed(1) + '%' : '-';
-                    csv += `${i + 1},"${s.name}",${cls},${mVals.join(',')},${totH},${totS},${totI},${totA},${pct}\n`;
-                });
-                downloadCSV(csv, `Rekap_Presensi_${cls}_${sem}_${yearNum}_SMPN14Baubau.csv`);
-                return;
-            }
-            let csv = 'No,Nama Siswa,Kelas,Total H,Total S,Total I,Total A\n';
-            students.forEach((s, i) => {
-                let H = 0, S = 0, I = 0, A = 0;
-                Object.values(appData.attendance).forEach(r => { if (r[s.id] === 'H') H++; if (r[s.id] === 'S') S++; if (r[s.id] === 'I') I++; if (r[s.id] === 'A') A++; });
-                csv += `${i + 1},"${s.name}",${cls},${H},${S},${I},${A}\n`;
-            });
-            downloadCSV(csv, `Rekap_Presensi_${cls}_SMPN14Baubau.csv`);
-        }
-
         // ========== ADMINISTRASI GURU ==========
+        function gradeLabel(g) {
+            if (g === '7') return 'VII';
+            if (g === '8') return 'VIII';
+            return 'IX';
+        }
+
+        function setAdminGrade(g) {
+            currentAdminGrade = g;
+            renderAdministrasi();
+        }
+
         function setAdminSubTab(sub) {
             currentAdminSub = sub;
             renderAdministrasi();
         }
 
-        function setAdminGrade(grade) {
-            currentAdminGrade = grade;
+        function ensureRPEData(grade, sem) {
+            if (!appData.rpe) appData.rpe = {};
+            const key = `${grade}_${sem}`;
+            if (!appData.rpe[key]) {
+                const def = getDefaultData().rpe;
+                const template = sem === 'Ganjil' ? def['7_Ganjil'] : def['7_Genap'];
+                appData.rpe[key] = JSON.parse(JSON.stringify(template));
+            }
+            return appData.rpe[key];
+        }
+
+        function applyBaubauKaldik2026() {
+            const def = getDefaultData();
+            Object.keys(def.calendarEvents).forEach(dateKey => {
+                if (dateKey.startsWith('2026-') || dateKey.startsWith('2027-')) {
+                    if (!appData.calendarEvents[dateKey]) appData.calendarEvents[dateKey] = [];
+                    def.calendarEvents[dateKey].forEach(ev => {
+                        if (!appData.calendarEvents[dateKey].some(e => e.title === ev.title)) {
+                            appData.calendarEvents[dateKey].push(ev);
+                        }
+                    });
+                }
+            });
+            ['7', '8', '9'].forEach(g => {
+                appData.rpe[`${g}_Ganjil`] = JSON.parse(JSON.stringify(def.rpe['7_Ganjil']));
+                appData.rpe[`${g}_Genap`] = JSON.parse(JSON.stringify(def.rpe['7_Genap']));
+            });
+            saveData();
+            renderAdministrasi();
+            showToast('Kaldik Kota Baubau 2026/2027 diterapkan ke Kalender Kegiatan & RPE!');
+        }
+
+        function addProta() {
+            const elemen = document.getElementById('prota-elemen')?.value.trim();
+            const materi = document.getElementById('prota-materi')?.value.trim();
+            const jp = document.getElementById('prota-jp')?.value.trim() || '12 JP';
+            const semester = document.getElementById('prota-semester')?.value || 'Ganjil';
+            if (!materi) return showToast('Materi pokok wajib diisi', 'error');
+            appData.prota.push({ id: 'p_' + Date.now(), grade: currentAdminGrade, elemen: elemen || 'Umum', materi, jp, semester });
+            saveData();
+            renderAdministrasi();
+            showToast('PROTA berhasil ditambahkan');
+        }
+
+        function addPromes() {
+            const bab = document.getElementById('promes-bab')?.value.trim() || 'Bab Baru';
+            const materi = document.getElementById('promes-materi')?.value.trim();
+            const jp = document.getElementById('promes-jp')?.value.trim() || '4 JP';
+            if (!materi) return showToast('Alur / Tujuan Pembelajaran wajib diisi', 'error');
+            appData.promes.push({ id: 'pm_' + Date.now(), grade: currentAdminGrade, semester: currentPromesSemester, bab, materi, jp, weeks: {} });
+            saveData();
+            renderAdministrasi();
+            showToast('Baris Promes ditambahkan');
+        }
+
+        function togglePromesWeek(id, weekKey) {
+            const item = appData.promes.find(p => p.id === id);
+            if (!item) return;
+            if (!item.weeks) item.weeks = {};
+            item.weeks[weekKey] = !item.weeks[weekKey];
+            saveData();
             renderAdministrasi();
         }
 
-        function gradeLabel(g) {
-            return g === '7' ? 'VII' : g === '8' ? 'VIII' : 'IX';
+        function updatePromesField(id, field, val) {
+            const item = appData.promes.find(p => p.id === id);
+            if (!item) return;
+            item[field] = val;
+            saveData();
+        }
+
+        function handleFileUpload(inputId, callback) {
+            const input = document.getElementById(inputId);
+            const file = input?.files?.[0];
+            if (!file) return showToast('Pilih file Foto atau PDF terlebih dahulu', 'error');
+            if (file.size > 2.5 * 1024 * 1024) return showToast('Ukuran file maksimal 2.5 MB', 'error');
+            const reader = new FileReader();
+            reader.onload = (e) => callback(file, e.target.result);
+            reader.readAsDataURL(file);
+        }
+
+        function addModul() {
+            const judul = document.getElementById('modul-judul')?.value.trim();
+            const kelas = document.getElementById('modul-kelas')?.value.trim() || `Kelas ${gradeLabel(currentAdminGrade)}`;
+            const tp = document.getElementById('modul-tp')?.value.trim() || '';
+            if (!judul) return showToast('Judul Modul Ajar wajib diisi', 'error');
+            const fileInput = document.getElementById('modul-file-input');
+            if (fileInput?.files?.length) {
+                handleFileUpload('modul-file-input', (file, dataUrl) => {
+                    appData.modul.unshift({ id: 'm_' + Date.now(), grade: currentAdminGrade, judul, kelas, tp, fileName: file.name, fileType: file.type, fileData: dataUrl });
+                    saveData();
+                    renderAdministrasi();
+                    showToast('Modul Ajar & lampiran berhasil disimpan');
+                });
+            } else {
+                appData.modul.unshift({ id: 'm_' + Date.now(), grade: currentAdminGrade, judul, kelas, tp, fileName: '', fileType: '', fileData: '' });
+                saveData();
+                renderAdministrasi();
+                showToast('Modul Ajar berhasil ditambahkan');
+            }
+        }
+
+        function addKaldik() {
+            const judul = document.getElementById('kaldik-judul')?.value.trim() || 'Kalender Pendidikan 2026/2027';
+            const ta = document.getElementById('kaldik-ta')?.value.trim() || 'TA 2026/2027';
+            const fileInput = document.getElementById('kaldik-file-input');
+            if (!fileInput?.files?.length) return showToast('Silakan pilih file Foto/PDF Kalender Pendidikan', 'error');
+            handleFileUpload('kaldik-file-input', (file, dataUrl) => {
+                if (!appData.kaldik) appData.kaldik = [];
+                appData.kaldik.unshift({ id: 'kd_' + Date.now(), judul, ta, fileName: file.name, fileType: file.type, fileData: dataUrl });
+                saveData();
+                renderAdministrasi();
+                showToast('Kalender Pendidikan berhasil diunggah');
+            });
         }
 
         function renderAdministrasi() {
@@ -2124,609 +2218,386 @@
                 const active = btn.dataset.grade === currentAdminGrade;
                 btn.className = `admin-grade-btn px-4 py-2 rounded-xl text-xs font-bold transition ${active ? 'bg-gradient-to-r from-[#ff9a76] to-[#fb7185] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}`;
             });
-
             document.querySelectorAll('.admin-sub-btn').forEach(btn => {
                 const active = btn.dataset.sub === currentAdminSub;
-                btn.className = `admin-sub-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition ${active ? 'bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-50'}`;
+                btn.className = `admin-sub-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition ${active ? 'bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}`;
             });
 
-            const container = document.getElementById('admin-content');
-            const gLabel = gradeLabel(currentAdminGrade);
+            const box = document.getElementById('admin-content');
+            if (!box) return;
 
             if (currentAdminSub === 'prota') {
-                const items = appData.prota.filter(p => (p.grade || '7') === currentAdminGrade);
-                container.innerHTML = `
-                    <div class="bg-white rounded-3xl p-5 shadow-card mb-4">
-                        <h3 class="text-sm font-extrabold text-slate-800 mb-3">Tambah Program Tahunan (PROTA) — Kelas ${gLabel}</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-                            <input id="prota-elemen" placeholder="Elemen (cth: Aljabar)" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                            <input id="prota-materi" placeholder="Materi Pokok" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                            <input id="prota-jp" placeholder="Alokasi (cth: 16 JP)" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                            <button onclick="addProta()" class="bg-indigo-600 text-white rounded-xl px-4 py-2 text-xs font-bold hover:bg-indigo-700">+ Tambah</button>
+                const list = (appData.prota || []).filter(p => p.grade === currentAdminGrade);
+                box.innerHTML = `
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <h3 class="text-base font-extrabold text-slate-800">Program Tahunan (PROTA) — Kelas ${gradeLabel(currentAdminGrade)}</h3>
+                            <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-bold">${list.length} Materi</span>
                         </div>
-                    </div>
-                    <div class="bg-white rounded-3xl shadow-card overflow-x-auto">
-                        <table class="w-full text-left border-collapse text-sm">
-                            <thead><tr class="bg-slate-50 text-[11px] uppercase text-slate-500 font-bold"><th class="p-3.5">Elemen</th><th class="p-3.5">Materi Pokok</th><th class="p-3.5">Alokasi JP</th><th class="p-3.5 text-center w-20">Hapus</th></tr></thead>
-                            <tbody class="divide-y divide-slate-100">
-                                ${items.length ? items.map(p => `<tr><td class="p-3.5 font-bold text-indigo-600">${p.elemen}</td><td class="p-3.5 font-semibold">${p.materi}</td><td class="p-3.5">${p.jp}</td><td class="p-3.5 text-center"><button onclick="deleteAdminItem('prota','${p.id}')" class="text-rose-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4 mx-auto"></i></button></td></tr>`).join('') : `<tr><td colspan="4" class="p-8 text-center text-xs text-slate-400">Belum ada PROTA untuk Kelas ${gLabel}.</td></tr>`}
-                            </tbody>
-                        </table>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-3.5 bg-slate-50 rounded-2xl border border-slate-100">
+                            <input id="prota-elemen" type="text" placeholder="Elemen (cth: Bilangan)" class="sm:col-span-3 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                            <input id="prota-materi" type="text" placeholder="Materi Pokok..." class="sm:col-span-4 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                            <input id="prota-jp" type="text" placeholder="JP (cth: 20 JP)" class="sm:col-span-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                            <select id="prota-semester" class="sm:col-span-1 bg-white border border-slate-200 rounded-xl px-2 py-2 text-xs font-bold">
+                                <option value="Ganjil">Ganjil</option>
+                                <option value="Genap">Genap</option>
+                            </select>
+                            <button onclick="addProta()" class="sm:col-span-2 bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white rounded-xl px-3 py-2 text-xs font-bold">+ Tambah</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-100 text-[11px] uppercase text-slate-500 font-bold">
+                                        <th class="py-3 px-4 w-12 text-center">No</th>
+                                        <th class="py-3 px-4">Elemen</th>
+                                        <th class="py-3 px-4">Materi Pokok</th>
+                                        <th class="py-3 px-4 text-center">Alokasi JP</th>
+                                        <th class="py-3 px-4 text-center">Semester</th>
+                                        <th class="py-3 px-4 w-16 text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                                    ${list.length ? list.map((p, i) => `
+                                        <tr class="hover:bg-slate-50/70">
+                                            <td class="py-3 px-4 text-center font-bold text-slate-400">${i + 1}</td>
+                                            <td class="py-3 px-4 font-bold text-indigo-600">${p.elemen}</td>
+                                            <td class="py-3 px-4 font-semibold text-slate-800">${p.materi}</td>
+                                            <td class="py-3 px-4 text-center font-bold text-slate-700">${p.jp}</td>
+                                            <td class="py-3 px-4 text-center"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${p.semester === 'Ganjil' ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700'}">${p.semester}</span></td>
+                                            <td class="py-3 px-4 text-center"><button onclick="deleteAdminItem('prota','${p.id}')" class="text-slate-300 hover:text-rose-500"><i data-lucide="trash-2" class="w-4 h-4 mx-auto"></i></button></td>
+                                        </tr>
+                                    `).join('') : `<tr><td colspan="6" class="py-8 text-center text-slate-400 text-xs">Belum ada data PROTA untuk Kelas ${gradeLabel(currentAdminGrade)}.</td></tr>`}
+                                </tbody>
+                            </table>
+                        </div>
                     </div>`;
             } else if (currentAdminSub === 'promes') {
-                const months = currentPromesSemester === 'Genap'
-                    ? ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni']
-                    : ['Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-                const items = appData.promes.filter(p => (p.grade || '7') === currentAdminGrade && (p.semester || 'Ganjil') === currentPromesSemester);
-
-                // Kelompokkan berdasarkan Bab / Lingkup Materi
+                const months = currentPromesSemester === 'Ganjil'
+                    ? ['Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember']
+                    : ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni'];
+                const list = (appData.promes || []).filter(p => p.grade === currentAdminGrade && p.semester === currentPromesSemester);
                 const groups = {};
-                items.forEach(p => {
-                    const babKey = (p.bab && p.bab.trim()) ? p.bab.trim() : 'Umum';
-                    if (!groups[babKey]) groups[babKey] = [];
-                    groups[babKey].push(p);
+                list.forEach(item => {
+                    const bab = item.bab || 'Umum';
+                    if (!groups[bab]) groups[bab] = [];
+                    groups[bab].push(item);
                 });
+                const monthHeaders = months.map(m => `<th colspan="5" class="py-2 px-1 text-center border border-slate-300 bg-slate-50 text-[11px] font-extrabold text-slate-700">${m}</th>`).join('');
+                const weekHeaders = months.map(() => [1,2,3,4,5].map(w => `<th class="py-1 px-1 text-center border border-slate-300 bg-slate-50 text-[10px] font-bold text-slate-600 w-6">${w}</th>`).join('')).join('');
+                const bodyRows = Object.keys(groups).length ? Object.keys(groups).map(bab => `
+                    <tr><td colspan="32" class="py-2 px-3 border border-slate-300 bg-indigo-50/70 text-center text-xs font-extrabold text-indigo-800">${bab}</td></tr>
+                    ${groups[bab].map(item => `
+                        <tr class="hover:bg-slate-50/60">
+                            <td class="py-2 px-3 border border-slate-300 text-xs text-slate-700 min-w-[240px]">
+                                <div class="flex items-start justify-between gap-2">
+                                    <span>${item.materi}</span>
+                                    <button onclick="deleteAdminItem('promes','${item.id}')" class="text-slate-300 hover:text-rose-500 shrink-0 no-print"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>
+                                </div>
+                            </td>
+                            <td class="py-1 px-1 border border-slate-300 text-center w-20">
+                                <input type="text" value="${item.jp || ''}" onchange="updatePromesField('${item.id}','jp',this.value)" class="w-16 text-center text-xs font-bold bg-transparent focus:bg-white rounded py-1 focus:outline-none">
+                            </td>
+                            ${months.map(m => [1,2,3,4,5].map(w => {
+                                const wk = `${m}-${w}`;
+                                const checked = !!(item.weeks && item.weeks[wk]);
+                                return `<td onclick="togglePromesWeek('${item.id}','${wk}')" class="border border-slate-300 cursor-pointer text-center text-[10px] font-bold transition ${checked ? 'bg-indigo-500 text-white' : 'hover:bg-indigo-50'}">${checked ? '✓' : ''}</td>`;
+                            }).join('')).join('')}
+                        </tr>
+                    `).join('')}
+                `).join('') : `<tr><td colspan="32" class="py-8 text-center text-slate-400 text-xs border border-slate-300">Belum ada data Promes untuk Kelas ${gradeLabel(currentAdminGrade)} Semester ${currentPromesSemester}.</td></tr>`;
 
-                const monthHeaders = months.map(m => `<th colspan="5" class="py-2 px-1 text-center border border-slate-300 bg-slate-100 text-slate-800 font-extrabold text-xs">${m}</th>`).join('');
-                const weekHeaders = months.map(() => [1,2,3,4,5].map(w => `<th class="py-1 px-0.5 text-center border border-slate-300 bg-slate-50 text-[10px] font-bold text-slate-600 w-7">${w}</th>`).join('')).join('');
-
-                let bodyRows = '';
-                const babKeys = Object.keys(groups);
-                if (!babKeys.length) {
-                    bodyRows = `<tr><td colspan="33" class="p-8 text-center text-xs text-slate-400 border border-slate-200">Belum ada data Promes untuk Kelas ${gLabel} Semester ${currentPromesSemester}. Tambahkan melalui form di atas.</td></tr>`;
-                } else {
-                    babKeys.forEach(bab => {
-                        bodyRows += `<tr>
-                            <td colspan="33" class="py-2 px-3 text-center font-extrabold text-xs sm:text-sm text-slate-800 bg-indigo-50/70 border border-slate-300">${bab}</td>
-                        </tr>`;
-                        groups[bab].forEach(p => {
-                            const weeksObj = p.weeks || {};
-                            const weekCells = months.map(m => [1,2,3,4,5].map(w => {
-                                const key = `${m}-${w}`;
-                                const active = !!weeksObj[key];
-                                return `<td onclick="togglePromesWeek('${p.id}','${key}')" title="${m} Pekan ${w} — Klik untuk menandai" class="border border-slate-300 text-center cursor-pointer transition ${active ? 'bg-indigo-500 text-white' : 'bg-white hover:bg-indigo-50'}">
-                                    ${active ? '<span class="text-[10px] font-bold">✓</span>' : ''}
-                                </td>`;
-                            }).join('')).join('');
-
-                            bodyRows += `<tr class="hover:bg-slate-50/60">
-                                <td class="p-2.5 border border-slate-300 text-xs text-slate-800 leading-relaxed min-w-[260px]">
-                                    <div class="flex items-start justify-between gap-2">
-                                        <span>${p.materi}</span>
-                                        <button onclick="deleteAdminItem('promes','${p.id}')" class="text-slate-300 hover:text-rose-500 shrink-0 no-print" title="Hapus Baris"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                                    </div>
-                                </td>
-                                <td class="p-1.5 border border-slate-300 text-center w-24">
-                                    <input type="text" value="${p.jp || ''}" onchange="updatePromesJP('${p.id}', this.value)" placeholder="JP" class="w-full text-center bg-transparent focus:bg-white focus:ring-2 focus:ring-indigo-200 rounded-lg py-1 text-xs font-bold text-slate-700 outline-none">
-                                </td>
-                                ${weekCells}
-                            </tr>`;
-                        });
-                    });
-                }
-
-                container.innerHTML = `
-                    <div class="bg-white rounded-3xl p-5 shadow-card mb-4 space-y-3 no-print">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h3 class="text-sm font-extrabold text-slate-800">Program Semester (Promes) — Kelas ${gLabel}</h3>
-                            <div class="flex items-center gap-1.5 bg-slate-50 p-1 rounded-xl border border-slate-100">
-                                <button onclick="currentPromesSemester='Ganjil'; renderAdministrasi();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${currentPromesSemester === 'Ganjil' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}">Ganjil (Jul–Des)</button>
-                                <button onclick="currentPromesSemester='Genap'; renderAdministrasi();" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${currentPromesSemester === 'Genap' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-white'}">Genap (Jan–Jun)</button>
+                box.innerHTML = `
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <h3 class="text-base font-extrabold text-slate-800">Program Semester (Promes) — Kelas ${gradeLabel(currentAdminGrade)}</h3>
+                            <div class="flex items-center gap-2">
+                                <select onchange="currentPromesSemester=this.value; renderAdministrasi();" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-700">
+                                    <option value="Ganjil" ${currentPromesSemester === 'Ganjil' ? 'selected' : ''}>Ganjil (Jul–Des)</option>
+                                    <option value="Genap" ${currentPromesSemester === 'Genap' ? 'selected' : ''}>Genap (Jan–Jun)</option>
+                                </select>
+                                <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 no-print">Cetak</button>
                             </div>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-                            <input id="promes-bab" placeholder="Bab / Lingkup Materi (cth: Bab 1: Bilangan Bulat)" class="sm:col-span-3 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                            <input id="promes-materi" placeholder="Alur dan Tujuan Pembelajaran (ATP/TP)..." class="sm:col-span-5 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                            <input id="promes-jp" placeholder="Alokasi (cth: 4 JP)" class="sm:col-span-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                            <button onclick="addPromes()" class="sm:col-span-2 bg-indigo-600 text-white rounded-xl px-4 py-2 text-xs font-bold hover:bg-indigo-700">+ Tambah</button>
+                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-3.5 bg-slate-50 rounded-2xl border border-slate-100 no-print">
+                            <input id="promes-bab" type="text" placeholder="Bab / Lingkup Materi (cth: Bab 1: Bilangan Bulat)" class="sm:col-span-3 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                            <input id="promes-materi" type="text" placeholder="Alur dan Tujuan Pembelajaran..." class="sm:col-span-5 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                            <input id="promes-jp" type="text" placeholder="Alokasi (4 JP)" class="sm:col-span-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                            <button onclick="addPromes()" class="sm:col-span-2 bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white rounded-xl px-3 py-2 text-xs font-bold">+ Tambah</button>
                         </div>
-                        <p class="text-[11px] text-slate-400">Klik kotak pekan (1–5) pada tabel untuk menandai atau membatalkan jadwal pelaksanaan.</p>
-                    </div>
-                    <div class="bg-white rounded-3xl shadow-card overflow-x-auto p-3 sm:p-4">
-                        <table class="w-full border-collapse text-xs">
-                            <thead>
-                                <tr>
-                                    <th rowspan="2" class="py-3 px-3 text-center border border-slate-300 bg-slate-100 text-slate-800 font-extrabold min-w-[260px]">Alur dan Tujuan Pembelajaran</th>
-                                    <th rowspan="2" class="py-3 px-2 text-center border border-slate-300 bg-slate-100 text-slate-800 font-extrabold w-24">Alokasi<br>Waktu</th>
-                                    ${monthHeaders}
-                                </tr>
-                                <tr>
-                                    ${weekHeaders}
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${bodyRows}
-                            </tbody>
-                        </table>
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse border border-slate-300">
+                                <thead>
+                                    <tr>
+                                        <th rowspan="2" class="py-2 px-3 border border-slate-300 bg-slate-50 text-xs font-extrabold text-slate-700 min-w-[240px]">Alur dan Tujuan Pembelajaran</th>
+                                        <th rowspan="2" class="py-2 px-2 border border-slate-300 bg-slate-50 text-xs font-extrabold text-slate-700 w-20">Alokasi Waktu</th>
+                                        ${monthHeaders}
+                                    </tr>
+                                    <tr>${weekHeaders}</tr>
+                                </thead>
+                                <tbody>${bodyRows}</tbody>
+                            </table>
+                        </div>
                     </div>`;
             } else if (currentAdminSub === 'modul') {
-                const items = appData.modul.filter(m => (m.grade || '7') === currentAdminGrade);
-                container.innerHTML = `
-                    <div class="bg-white rounded-3xl p-5 shadow-card mb-4 space-y-3">
-                        <h3 class="text-sm font-extrabold text-slate-800">Upload Modul Ajar (Foto / PDF) — Kelas ${gLabel}</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <input id="modul-judul" placeholder="Judul / Topik Modul" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs">
-                            <input id="modul-kelas" placeholder="Sub-kelas / Fase (cth: ${gLabel}-A / Fase D)" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs">
-                        </div>
-                        <input id="modul-tp" placeholder="Tujuan Pembelajaran singkat..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs">
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                            <input id="modul-file" type="file" accept="image/*,.pdf,application/pdf" class="sr-only" onchange="const f=this.files && this.files[0]; const lbl=document.getElementById('modul-file-label'); if(lbl) lbl.textContent = f ? f.name : 'Pilih File Foto (JPG/PNG) atau PDF (maks. 2MB)';">
-                            <button type="button" onclick="document.getElementById('modul-file').click()" class="flex-1 flex items-center justify-center gap-2 border-2 border-dashed border-indigo-200 bg-indigo-50/40 hover:bg-indigo-50 rounded-2xl px-4 py-3 cursor-pointer transition">
-                                <i data-lucide="upload-cloud" class="w-4 h-4 text-indigo-600"></i>
-                                <span id="modul-file-label" class="text-xs font-bold text-indigo-600">Pilih File Foto (JPG/PNG) atau PDF (maks. 2MB)</span>
-                            </button>
-                            <button onclick="addModul()" class="bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white rounded-2xl px-6 py-3 text-xs font-bold shadow-sm hover:opacity-95 transition shrink-0">+ Simpan Modul</button>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        ${items.length ? items.map(m => {
-                            const isImg = m.fileType && m.fileType.startsWith('image/');
-                            const isPdf = m.fileType === 'application/pdf' || (m.fileName && m.fileName.toLowerCase().endsWith('.pdf'));
-                            return `
-                            <div class="bg-white rounded-3xl p-5 shadow-card flex flex-col justify-between gap-3">
-                                <div>
-                                    <div class="flex items-start justify-between gap-2 mb-2">
-                                        <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-bold">Kelas ${gLabel} • ${m.kelas}</span>
-                                        <button onclick="deleteAdminItem('modul','${m.id}')" class="text-slate-300 hover:text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                                    </div>
-                                    <h4 class="font-extrabold text-slate-800 mb-1">${m.judul}</h4>
-                                    <p class="text-xs text-slate-500">${m.tp}</p>
+                const list = (appData.modul || []).filter(m => m.grade === currentAdminGrade);
+                box.innerHTML = `
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card space-y-5">
+                        <h3 class="text-base font-extrabold text-slate-800">Modul Ajar (Foto / PDF) — Kelas ${gradeLabel(currentAdminGrade)}</h3>
+                        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input id="modul-judul" type="text" placeholder="Judul Modul Ajar..." class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+                                <input id="modul-kelas" type="text" placeholder="Kelas / Fase (cth: VII-A / Fase D)" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+                            </div>
+                            <textarea id="modul-tp" rows="2" placeholder="Ringkasan Tujuan Pembelajaran..." class="w-full bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-medium"></textarea>
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-2">
+                                    <input id="modul-file-input" type="file" accept="image/*,.pdf" class="sr-only" onchange="document.getElementById('modul-file-name').textContent = this.files[0]?.name || 'Belum ada file dipilih'">
+                                    <button type="button" onclick="document.getElementById('modul-file-input').click()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 transition inline-flex items-center gap-2">
+                                        <i data-lucide="upload" class="w-4 h-4"></i> Pilih Foto / PDF
+                                    </button>
+                                    <span id="modul-file-name" class="text-[11px] font-medium text-slate-400">Belum ada file dipilih</span>
                                 </div>
-                                ${m.fileData ? `
-                                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                                        <div class="flex items-center gap-2 min-w-0">
-                                            <div class="w-9 h-9 rounded-xl ${isPdf ? 'bg-rose-50 text-rose-500' : 'bg-emerald-50 text-emerald-600'} flex items-center justify-center shrink-0">
-                                                <i data-lucide="${isPdf ? 'file-text' : 'image'}" class="w-4 h-4"></i>
-                                            </div>
-                                            <span class="text-xs font-semibold text-slate-700 truncate">${m.fileName}</span>
+                                <button onclick="addModul()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white text-xs font-bold shadow-sm">Simpan Modul Ajar</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${list.length ? list.map(m => `
+                                <div class="p-4 rounded-2xl border border-slate-100 bg-white shadow-sm flex flex-col justify-between gap-3">
+                                    <div>
+                                        <div class="flex items-start justify-between gap-2">
+                                            <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-bold">${m.kelas}</span>
+                                            <button onclick="deleteAdminItem('modul','${m.id}')" class="text-slate-300 hover:text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                                         </div>
-                                        <div class="flex items-center gap-1.5 shrink-0">
-                                            ${isImg ? `<button type="button" onclick="openFilePreview('modul','${m.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold hover:bg-slate-200">Lihat</button>` : ''}
-                                            <a href="${m.fileData}" download="${m.fileName || 'modul'}" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-600 text-[11px] font-bold hover:bg-indigo-100">Unduh</a>
-                                        </div>
+                                        <h4 class="font-extrabold text-sm text-slate-800 mt-2">${m.judul}</h4>
+                                        <p class="text-xs text-slate-500 mt-1">${m.tp || '-'}</p>
                                     </div>
-                                    ${isImg ? `<img src="${m.fileData}" alt="${m.judul}" class="w-full h-36 object-cover rounded-2xl border border-slate-100">` : ''}
-                                ` : `<p class="text-[11px] text-slate-400 italic pt-2 border-t border-slate-100">Belum ada file terlampir.</p>`}
-                            </div>`;
-                        }).join('') : `<div class="md:col-span-2 bg-white rounded-3xl p-8 text-center text-xs text-slate-400 shadow-card">Belum ada Modul Ajar untuk Kelas ${gLabel}.</div>`}
+                                    ${m.fileData ? `
+                                        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                                            <span class="text-[11px] font-semibold text-slate-500 truncate">${m.fileName}</span>
+                                            <div class="flex items-center gap-1.5 shrink-0">
+                                                <button onclick="openFilePreview('modul','${m.id}')" class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold hover:bg-slate-200">Lihat</button>
+                                                <a href="${m.fileData}" download="${m.fileName || 'modul'}" class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-600 text-[11px] font-bold hover:bg-indigo-100">Unduh</a>
+                                            </div>
+                                        </div>` : ''}
+                                </div>
+                            `).join('') : `<p class="col-span-2 text-center text-xs text-slate-400 py-8">Belum ada Modul Ajar untuk Kelas ${gradeLabel(currentAdminGrade)}.</p>`}
+                        </div>
                     </div>`;
             } else if (currentAdminSub === 'kaldik') {
-                if (!Array.isArray(appData.kaldik)) appData.kaldik = [];
-                const items = appData.kaldik;
-                container.innerHTML = `
-                    <div class="bg-white rounded-3xl p-5 shadow-card mb-4 space-y-3">
-                        <h3 class="text-sm font-extrabold text-slate-800">Upload Kalender Pendidikan (Foto / PDF)</h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <input id="kaldik-judul" placeholder="Judul (cth: Kalender Pendidikan 2026/2027)" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs">
-                            <input id="kaldik-ta" placeholder="Tahun Ajaran / Semester (cth: TA 2026/2027)" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs">
-                        </div>
-                        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                            <input id="kaldik-file" type="file" accept="image/*,.pdf,application/pdf" class="sr-only" onchange="const f=this.files && this.files[0]; const lbl=document.getElementById('kaldik-file-label'); if(lbl) lbl.textContent = f ? f.name : 'Pilih File Foto (JPG/PNG) atau PDF (maks. 2MB)';">
-                            <button type="button" onclick="document.getElementById('kaldik-file').click()" class="flex-1 flex items-center justify-center gap-2 border-2 border-dashed border-indigo-200 bg-indigo-50/40 hover:bg-indigo-50 rounded-2xl px-4 py-3 cursor-pointer transition">
-                                <i data-lucide="upload-cloud" class="w-4 h-4 text-indigo-600"></i>
-                                <span id="kaldik-file-label" class="text-xs font-bold text-indigo-600">Pilih File Foto (JPG/PNG) atau PDF (maks. 2MB)</span>
+                const list = appData.kaldik || [];
+                box.innerHTML = `
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card space-y-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <h3 class="text-base font-extrabold text-slate-800">Kalender Pendidikan (Foto / PDF)</h3>
+                            <button onclick="applyBaubauKaldik2026()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#ff9a76] to-[#fb7185] text-white text-xs font-bold shadow-sm hover:opacity-95 transition">
+                                <i data-lucide="calendar-check" class="w-4 h-4"></i> Terapkan Kaldik Baubau 2026/2027
                             </button>
-                            <button onclick="addKaldik()" class="bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white rounded-2xl px-6 py-3 text-xs font-bold shadow-sm hover:opacity-95 transition shrink-0">+ Simpan Kaldik</button>
                         </div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        ${items.length ? items.map(k => {
-                            const isImg = k.fileType && k.fileType.startsWith('image/');
-                            const isPdf = k.fileType === 'application/pdf' || (k.fileName && k.fileName.toLowerCase().endsWith('.pdf'));
-                            return `
-                            <div class="bg-white rounded-3xl p-5 shadow-card flex flex-col justify-between gap-3">
-                                <div>
-                                    <div class="flex items-start justify-between gap-2 mb-2">
-                                        <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-bold">${k.ta || 'Umum'}</span>
+                        <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-3">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input id="kaldik-judul" type="text" placeholder="Judul (cth: Kalender Pendidikan 2026/2027)" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+                                <input id="kaldik-ta" type="text" placeholder="Tahun Pelajaran (cth: TA 2026/2027)" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-2">
+                                    <input id="kaldik-file-input" type="file" accept="image/*,.pdf" class="sr-only" onchange="document.getElementById('kaldik-file-name').textContent = this.files[0]?.name || 'Belum ada file dipilih'">
+                                    <button type="button" onclick="document.getElementById('kaldik-file-input').click()" class="px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-100 transition inline-flex items-center gap-2">
+                                        <i data-lucide="upload" class="w-4 h-4"></i> Pilih Foto / PDF Kaldik
+                                    </button>
+                                    <span id="kaldik-file-name" class="text-[11px] font-medium text-slate-400">Belum ada file dipilih</span>
+                                </div>
+                                <button onclick="addKaldik()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white text-xs font-bold shadow-sm">Unggah Kaldik</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${list.length ? list.map(k => {
+                                const isPdf = k.fileType === 'application/pdf' || (k.fileName && k.fileName.toLowerCase().endsWith('.pdf'));
+                                return `
+                                <div class="p-4 rounded-2xl border border-slate-100 bg-white shadow-sm space-y-3">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <span class="px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600 text-[10px] font-bold">${k.ta}</span>
                                         <button onclick="deleteAdminItem('kaldik','${k.id}')" class="text-slate-300 hover:text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                                     </div>
-                                    <h4 class="font-extrabold text-slate-800">${k.judul}</h4>
-                                </div>
-                                ${k.fileData ? `
-                                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                                        <div class="flex items-center gap-2 min-w-0">
-                                            <div class="w-9 h-9 rounded-xl ${isPdf ? 'bg-rose-50 text-rose-500' : 'bg-emerald-50 text-emerald-600'} flex items-center justify-center shrink-0">
-                                                <i data-lucide="${isPdf ? 'file-text' : 'image'}" class="w-4 h-4"></i>
-                                            </div>
-                                            <span class="text-xs font-semibold text-slate-700 truncate">${k.fileName}</span>
-                                        </div>
+                                    <h4 class="font-extrabold text-sm text-slate-800">${k.judul}</h4>
+                                    <div class="flex flex-wrap items-center justify-between gap-2">
+                                        <span class="text-[11px] font-semibold text-slate-500 truncate">${k.fileName}</span>
                                         <div class="flex items-center gap-1.5 shrink-0">
-                                            <button onclick="analyzeKaldikWithAI('${k.id}')" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#ff9a76] to-[#fb7185] text-white text-[11px] font-bold hover:opacity-95 shadow-sm flex items-center gap-1" title="Baca otomatis ke Kalender Kegiatan & RPE">
-                                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Sinkron AI
-                                            </button>
-                                            <button type="button" onclick="openFilePreview('kaldik','${k.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold hover:bg-slate-200">Lihat</button>
-                                            <a href="${k.fileData}" download="${k.fileName || 'kalender-pendidikan'}" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-600 text-[11px] font-bold hover:bg-indigo-100">Unduh</a>
+                                            <button onclick="analyzeKaldikWithAI('${k.id}')" class="px-3 py-1 rounded-xl bg-gradient-to-r from-[#ff9a76] to-[#fb7185] text-white text-[11px] font-bold">Sinkron AI</button>
+                                            <button onclick="openFilePreview('kaldik','${k.id}')" class="px-3 py-1 rounded-xl bg-slate-100 text-slate-700 text-[11px] font-bold hover:bg-slate-200">Lihat</button>
+                                            <a href="${k.fileData}" download="${k.fileName || 'kaldik'}" class="px-3 py-1 rounded-xl bg-indigo-50 text-indigo-600 text-[11px] font-bold hover:bg-indigo-100">Unduh</a>
                                         </div>
                                     </div>
-                                    ${isImg ? `<img src="${k.fileData}" alt="${k.judul}" class="w-full h-56 object-contain bg-slate-50 rounded-2xl border border-slate-100">` : ''}
-                                ` : `<p class="text-[11px] text-slate-400 italic pt-2 border-t border-slate-100">Belum ada file terlampir.</p>`}
-                            </div>`;
-                        }).join('') : `<div class="md:col-span-2 bg-white rounded-3xl p-8 text-center text-xs text-slate-400 shadow-card">Belum ada Kalender Pendidikan yang diunggah.</div>`}
+                                    ${!isPdf ? `<img src="${k.fileData}" alt="${k.judul}" onclick="openFilePreview('kaldik','${k.id}')" class="w-full h-44 object-cover rounded-xl border border-slate-100 cursor-pointer">` : ''}
+                                </div>`;
+                            }).join('') : `<p class="col-span-2 text-center text-xs text-slate-400 py-8">Belum ada file Kalender Pendidikan yang diunggah.</p>`}
+                        </div>
                     </div>`;
             } else if (currentAdminSub === 'rpe') {
                 const rpe = ensureRPEData(currentAdminGrade, currentRPESemester);
-                const totalPekan = rpe.bulan.reduce((s, b) => s + (Number(b.pekan) || 0), 0);
-                const totalTidakEfektif = rpe.tidakEfektif.reduce((s, t) => s + (Number(t.pekan) || 0), 0);
+                const totalPekan = (rpe.bulan || []).reduce((s, b) => s + (Number(b.pekan) || 0), 0);
+                const totalTidakEfektif = (rpe.tidakEfektif || []).reduce((s, t) => s + (Number(t.pekan) || 0), 0);
                 const pekanEfektif = Math.max(0, totalPekan - totalTidakEfektif);
-                const totalJP = pekanEfektif * (Number(rpe.jpPerPekan) || 0);
+                const totalJP = pekanEfektif * (Number(rpe.jpPerPekan) || 4);
 
-                container.innerHTML = `
-                    <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card mb-4 flex flex-wrap items-center justify-between gap-3 no-print">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="currentRPESemester='Ganjil'; renderAdministrasi();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${currentRPESemester === 'Ganjil' ? 'bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semester Ganjil</button>
-                            <button onclick="currentRPESemester='Genap'; renderAdministrasi();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${currentRPESemester === 'Genap' ? 'bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semester Genap</button>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="setAdminSubTab('kaldik')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-600 text-xs font-bold hover:bg-indigo-100 transition">
-                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Ambil dari Kaldik
+                box.innerHTML = `
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+                            <div class="flex items-center gap-2">
+                                <select onchange="currentRPESemester=this.value; renderAdministrasi();" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700">
+                                    <option value="Ganjil" ${currentRPESemester === 'Ganjil' ? 'selected' : ''}>Semester Ganjil</option>
+                                    <option value="Genap" ${currentRPESemester === 'Genap' ? 'selected' : ''}>Semester Genap</option>
+                                </select>
+                                <input type="text" value="${rpe.ta}" onchange="updateRPEField('ta', this.value)" class="w-28 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700" title="Tahun Pelajaran">
+                            </div>
+                            <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white text-xs font-bold shadow-sm">
+                                <i data-lucide="printer" class="w-4 h-4"></i> Cetak RPE
                             </button>
-                            <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
-                                <i data-lucide="printer" class="w-3.5 h-3.5"></i> Cetak RPE
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-card max-w-4xl mx-auto border border-slate-100">
-                        <div class="text-center mb-6">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-bold mb-2">SMP Negeri 14 Baubau</span>
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-wide">RINCIAN MINGGU EFEKTIF</h3>
-                            <p class="text-sm font-semibold text-slate-500 mt-0.5">Tahun Pelajaran <input type="text" value="${rpe.ta}" onchange="updateRPEField('ta', this.value)" class="w-28 text-center border-b border-dashed border-indigo-300 focus:border-indigo-500 outline-none bg-transparent font-bold text-indigo-600"></p>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm font-semibold text-slate-700 mb-6 max-w-md bg-slate-50/80 p-4 rounded-2xl border border-slate-100">
-                            <div class="text-slate-400">Nama Sekolah</div><div>: SMP NEGERI 14 BAUBAU</div>
-                            <div class="text-slate-400">Mata Pelajaran</div><div>: MATEMATIKA</div>
-                            <div class="text-slate-400">Fase</div><div>: D</div>
-                            <div class="text-slate-400">Kelas</div><div>: ${gLabel}</div>
+                        <div class="text-center border-b border-slate-100 pb-4">
+                            <h3 class="text-xl font-extrabold text-indigo-700 tracking-tight">RINCIAN PEKAN EFEKTIF</h3>
+                            <p class="text-xs font-bold text-slate-500 mt-1">Tahun Pelajaran ${rpe.ta} • Kelas ${gradeLabel(currentAdminGrade)} • Semester ${currentRPESemester}</p>
                         </div>
 
-                        <h4 class="text-sm sm:text-base font-extrabold text-indigo-600 uppercase mb-3">SEMESTER ${currentRPESemester}</h4>
-
-                        <!-- I. Jumlah Pekan Dalam Semester -->
-                        <div class="mb-6">
-                            <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2">I. Jumlah Pekan Dalam Semester ${currentRPESemester}</p>
-                            <div class="rounded-2xl overflow-hidden border border-slate-200">
-                                <table class="w-full border-collapse text-xs sm:text-sm">
+                        <div class="space-y-2">
+                            <h4 class="text-sm font-extrabold text-slate-800">I. Jumlah Pekan Dalam Semester ${currentRPESemester}</h4>
+                            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                                <table class="w-full text-left border-collapse">
                                     <thead>
-                                        <tr class="bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white uppercase font-bold">
-                                            <th class="py-2.5 px-3 w-12 text-center">NO</th>
-                                            <th class="py-2.5 px-3 text-center">BULAN</th>
-                                            <th class="py-2.5 px-3 w-40 text-center">BANYAK PEKAN</th>
+                                        <tr class="bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white text-xs font-bold">
+                                            <th class="py-2.5 px-4 w-12 text-center">NO</th>
+                                            <th class="py-2.5 px-4">BULAN</th>
+                                            <th class="py-2.5 px-4 text-center w-36">BANYAK PEKAN</th>
                                         </tr>
                                     </thead>
-                                    <tbody class="divide-y divide-slate-100">
-                                        ${rpe.bulan.map((b, i) => `
-                                            <tr class="hover:bg-slate-50/70">
-                                                <td class="py-2 px-3 text-center font-semibold text-slate-500">${i + 1}</td>
-                                                <td class="py-2 px-3 font-medium text-slate-800">
-                                                    <input type="text" value="${b.nama}" onchange="updateRPEBulan(${i},'nama',this.value)" class="w-full bg-transparent outline-none">
-                                                </td>
-                                                <td class="py-2 px-3 text-center font-bold">
-                                                    <input type="number" min="0" max="6" value="${b.pekan}" onchange="updateRPEBulan(${i},'pekan',this.value)" class="w-16 text-center bg-slate-50 border border-slate-200 rounded-xl py-1 font-bold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-200">
-                                                </td>
+                                    <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                                        ${(rpe.bulan || []).map((b, i) => `
+                                            <tr>
+                                                <td class="py-2 px-4 text-center font-bold text-slate-400">${i + 1}</td>
+                                                <td class="py-2 px-4"><input type="text" value="${b.nama}" onchange="updateRPEBulan(${i},'nama',this.value)" class="w-full bg-transparent font-semibold text-slate-700 focus:outline-none"></td>
+                                                <td class="py-2 px-4 text-center"><input type="number" min="0" value="${b.pekan}" onchange="updateRPEBulan(${i},'pekan',this.value)" class="w-16 text-center bg-slate-50 border border-slate-200 rounded-lg py-1 font-bold text-slate-800"></td>
                                             </tr>
                                         `).join('')}
-                                        <tr class="bg-indigo-50/80 font-extrabold text-indigo-700">
-                                            <td colspan="2" class="py-2.5 px-3 text-center uppercase">JUMLAH PEKAN</td>
-                                            <td class="py-2.5 px-3 text-center">${totalPekan}</td>
+                                        <tr class="bg-indigo-50/70 font-extrabold text-indigo-800">
+                                            <td colspan="2" class="py-2.5 px-4 text-center">JUMLAH PEKAN</td>
+                                            <td class="py-2.5 px-4 text-center">${totalPekan}</td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
                         </div>
 
-                        <!-- II. Jumlah Pekan Tidak Efektif -->
-                        <div class="mb-6">
-                            <div class="flex items-center justify-between mb-2">
-                                <p class="text-xs sm:text-sm font-bold text-slate-800">II. Jumlah Pekan Tidak Efektif Dalam Semester ${currentRPESemester}</p>
-                                <button onclick="addRPETidakEfektif()" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-600 text-[11px] font-bold hover:bg-indigo-100 no-print transition">+ Tambah Kegiatan</button>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="text-sm font-extrabold text-slate-800">II. Jumlah Pekan Tidak Efektif Dalam Semester ${currentRPESemester}</h4>
+                                <button onclick="addRPETidakEfektif()" class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-600 text-[11px] font-bold hover:bg-indigo-100 no-print">+ Tambah Baris</button>
                             </div>
-                            <div class="rounded-2xl overflow-hidden border border-slate-200">
-                                <table class="w-full border-collapse text-xs sm:text-sm">
+                            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                                <table class="w-full text-left border-collapse">
                                     <thead>
-                                        <tr class="bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white uppercase font-bold">
-                                            <th class="py-2.5 px-3 w-12 text-center">NO</th>
-                                            <th class="py-2.5 px-3 text-center">KEGIATAN</th>
-                                            <th class="py-2.5 px-3 w-40 text-center">BANYAK PEKAN</th>
+                                        <tr class="bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white text-xs font-bold">
+                                            <th class="py-2.5 px-4 w-12 text-center">NO</th>
+                                            <th class="py-2.5 px-4">KEGIATAN</th>
+                                            <th class="py-2.5 px-4 text-center w-36">BANYAK PEKAN</th>
+                                            <th class="py-2.5 px-3 w-12 no-print"></th>
                                         </tr>
                                     </thead>
-                                    <tbody class="divide-y divide-slate-100">
-                                        ${rpe.tidakEfektif.map((t, i) => `
-                                            <tr class="hover:bg-slate-50/70">
-                                                <td class="py-2 px-3 text-center font-semibold text-slate-500">${i + 1}</td>
-                                                <td class="py-2 px-3">
-                                                    <div class="flex items-center justify-between gap-2">
-                                                        <input type="text" value="${t.kegiatan}" onchange="updateRPETidakEfektif(${i},'kegiatan',this.value)" class="w-full bg-transparent outline-none font-medium text-slate-800">
-                                                        <button onclick="deleteRPETidakEfektif(${i})" class="text-slate-300 hover:text-rose-500 no-print"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                                                    </div>
-                                                </td>
-                                                <td class="py-2 px-3 text-center font-bold">
-                                                    <input type="number" min="0" max="20" value="${t.pekan}" onchange="updateRPETidakEfektif(${i},'pekan',this.value)" class="w-16 text-center bg-slate-50 border border-slate-200 rounded-xl py-1 font-bold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-200">
-                                                </td>
+                                    <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
+                                        ${(rpe.tidakEfektif || []).map((t, i) => `
+                                            <tr>
+                                                <td class="py-2 px-4 text-center font-bold text-slate-400">${i + 1}</td>
+                                                <td class="py-2 px-4"><input type="text" value="${t.kegiatan}" onchange="updateRPETidakEfektif(${i},'kegiatan',this.value)" class="w-full bg-transparent font-semibold text-slate-700 focus:outline-none"></td>
+                                                <td class="py-2 px-4 text-center"><input type="number" min="0" value="${t.pekan}" onchange="updateRPETidakEfektif(${i},'pekan',this.value)" class="w-16 text-center bg-slate-50 border border-slate-200 rounded-lg py-1 font-bold text-slate-800"></td>
+                                                <td class="py-2 px-3 text-center no-print"><button onclick="deleteRPETidakEfektif(${i})" class="text-slate-300 hover:text-rose-500"><i data-lucide="x" class="w-4 h-4 mx-auto"></i></button></td>
                                             </tr>
                                         `).join('')}
-                                        <tr class="bg-indigo-50/80 font-extrabold text-indigo-700">
-                                            <td colspan="2" class="py-2.5 px-3 text-center uppercase">JUMLAH PEKAN</td>
-                                            <td class="py-2.5 px-3 text-center">${totalTidakEfektif}</td>
+                                        <tr class="bg-indigo-50/70 font-extrabold text-indigo-800">
+                                            <td colspan="2" class="py-2.5 px-4 text-center">JUMLAH PEKAN</td>
+                                            <td class="py-2.5 px-4 text-center">${totalTidakEfektif}</td>
+                                            <td class="no-print"></td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
                         </div>
 
-                        <!-- III. Jumlah Pekan Efektif -->
-                        <div class="mb-4 p-4 rounded-2xl bg-slate-50/80 border border-slate-100 text-xs sm:text-sm space-y-1">
-                            <p class="font-bold text-slate-800">III. Jumlah Pekan Efektif Dalam Semester ${currentRPESemester}</p>
-                            <p class="pl-5 text-slate-600">Jumlah pekan dalam semester ${currentRPESemester.toLowerCase()} &ndash; jumlah pekan tidak efektif dalam semester ${currentRPESemester.toLowerCase()}</p>
-                            <p class="pl-5 font-semibold text-slate-700">= ${totalPekan} pekan &ndash; ${totalTidakEfektif} pekan</p>
-                            <p class="pl-5 font-extrabold text-indigo-600">= ${pekanEfektif} pekan efektif</p>
-                        </div>
-
-                        <!-- IV. Jumlah Jam Pelajaran -->
-                        <div class="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100 text-xs sm:text-sm space-y-1">
-                            <p class="font-bold text-slate-800">IV. Jumlah Jam Pelajaran Dalam Semester ${currentRPESemester}</p>
-                            <p class="pl-5 text-slate-600">Jumlah pekan efektif &times; jam pelajaran per pekan</p>
-                            <p class="pl-5 font-semibold text-slate-700 flex items-center gap-1.5 flex-wrap">
-                                = ${pekanEfektif} pekan efektif &times;
-                                <input type="number" min="1" max="12" value="${rpe.jpPerPekan}" onchange="updateRPEField('jpPerPekan', this.value)" class="w-14 text-center bg-white border border-indigo-200 rounded-xl py-0.5 font-extrabold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-200">
-                                jp
-                            </p>
-                            <p class="pl-5 font-extrabold text-indigo-700 text-base">= ${totalJP} jp</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+                                <h4 class="text-sm font-extrabold text-slate-800">III. Jumlah Pekan Efektif</h4>
+                                <p class="text-xs text-slate-600">= ${totalPekan} pekan − ${totalTidakEfektif} pekan</p>
+                                <p class="text-lg font-extrabold text-indigo-600">= ${pekanEfektif} pekan efektif</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
+                                <h4 class="text-sm font-extrabold text-slate-800">IV. Jumlah Jam Pelajaran</h4>
+                                <div class="flex items-center gap-2 text-xs text-slate-600">
+                                    <span>= ${pekanEfektif} pekan ×</span>
+                                    <input type="number" min="1" value="${rpe.jpPerPekan}" onchange="updateRPEField('jpPerPekan', this.value)" class="w-14 text-center bg-white border border-slate-200 rounded-lg py-0.5 font-bold text-slate-800">
+                                    <span>JP/pekan</span>
+                                </div>
+                                <p class="text-lg font-extrabold text-indigo-600">= ${totalJP} JP</p>
+                            </div>
                         </div>
                     </div>`;
             }
             lucide.createIcons();
         }
 
-        // ========== JURNAL MENGAJAR (MENU MANDIRI) ==========
-        function getJurnalWeekRange(offsetWeeks = 0) {
-            const now = new Date();
-            const day = now.getDay(); // 0=Min, 1=Sen...
-            const diffToMonday = day === 0 ? -6 : 1 - day;
-            const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday + (offsetWeeks * 7));
-            const sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6);
-            const toISO = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-            return { start: monday, end: sunday, startISO: toISO(monday), endISO: toISO(sunday) };
-        }
-
-        function changeJurnalWeek(delta) {
-            currentJurnalWeekOffset += delta;
-            renderJurnal();
-        }
-
-        function setJurnalClassFilter(cls) {
-            currentJurnalClassFilter = cls;
-            renderJurnal();
-        }
-
-        function formatIndoShortDate(iso) {
-            if (!iso) return '-';
-            const d = new Date(iso + 'T00:00:00');
-            return d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
-        }
-
         function renderJurnal() {
-            const container = document.getElementById('jurnal-content');
-            const range = getJurnalWeekRange(currentJurnalWeekOffset);
-            const rangeLabel = `${range.start.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })} – ${range.end.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}`;
-
-            const filtered = appData.jurnal
-                .filter(j => j.date >= range.startISO && j.date <= range.endISO)
-                .filter(j => currentJurnalClassFilter === 'ALL' || j.kelas === currentJurnalClassFilter)
-                .sort((a, b) => a.date.localeCompare(b.date));
-
-            const classFilterBtns = ['ALL', ...CLASSES].map(c => {
-                const active = currentJurnalClassFilter === c;
-                const label = c === 'ALL' ? 'Semua Kelas' : c;
-                return `<button onclick="setJurnalClassFilter('${c}')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${active ? 'bg-gradient-to-r from-[#ff9a76] to-[#fb7185] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${label}</button>`;
-            }).join('');
-
-            const prefill = window._jurnalPrefill || {};
-            const pfDate = prefill.date || todayISO();
-            const pfKelas = prefill.kelas || CLASSES[0];
-            const pfJam = prefill.jam || '';
-            const pfMateri = prefill.materi || '';
+            const box = document.getElementById('jurnal-content');
+            if (!box) return;
+            const pre = window._jurnalPrefill || { date: todayISO(), kelas: appData.activeClass, jam: '', materi: '' };
             window._jurnalPrefill = null;
-
-            container.innerHTML = `
-                <div class="bg-white rounded-3xl p-5 shadow-card mb-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <h3 class="text-sm font-extrabold text-slate-800">Input Jurnal Mengajar</h3>
-                        <button onclick="syncJurnalFromJadwal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-600 text-[11px] font-bold hover:bg-indigo-100 transition">
-                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sinkron Jam dari Jadwal
-                        </button>
+            const filtered = currentJurnalClassFilter === 'ALL' ? appData.jurnal : appData.jurnal.filter(j => j.kelas === currentJurnalClassFilter);
+            box.innerHTML = `
+                <div class="space-y-5">
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card space-y-4">
+                        <h3 class="text-base font-extrabold text-slate-800">Catat Jurnal Mengajar Baru</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <input id="jurnal-date" type="date" value="${pre.date}" onchange="syncJurnalFromJadwal(true)" class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+                            <select id="jurnal-kelas" onchange="syncJurnalFromJadwal(true)" class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold">
+                                ${CLASSES.map(c => `<option value="${c}" ${c === pre.kelas ? 'selected' : ''}>${c}</option>`).join('')}
+                            </select>
+                            <input id="jurnal-jam" type="text" value="${pre.jam}" placeholder="Jam Ke (cth: 1 - 2)" class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <input id="jurnal-materi" type="text" value="${pre.materi}" placeholder="Materi / Topik Pembelajaran..." class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+                            <input id="jurnal-metode" type="text" placeholder="Metode / Model Pembelajaran..." class="bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+                        </div>
+                        <textarea id="jurnal-catatan" rows="2" placeholder="Catatan / Refleksi kelas..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-medium"></textarea>
+                        <div class="flex justify-end">
+                            <button onclick="addJurnal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white text-xs font-bold shadow-sm">Simpan Jurnal</button>
+                        </div>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-2.5">
-                        <input type="date" id="jurnal-date" value="${pfDate}" onchange="syncJurnalFromJadwal(true)" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
-                        <select id="jurnal-kelas" onchange="syncJurnalFromJadwal(true)" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">${CLASSES.map(c => `<option value="${c}" ${c === pfKelas ? 'selected' : ''}>${c}</option>`).join('')}</select>
-                        <input id="jurnal-jam" value="${pfJam}" placeholder="Jam Ke- (cth: 1 - 2)" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-2.5">
-                        <input id="jurnal-materi" value="${pfMateri}" placeholder="Materi / Topik Pembelajaran" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                        <input id="jurnal-metode" placeholder="Metode / Kegiatan" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-2.5">
-                        <input id="jurnal-catatan" placeholder="Catatan kejadian / kehadiran kelas..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                        <button onclick="addJurnal()" class="bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white rounded-xl px-5 py-2.5 text-xs font-bold shadow-sm">Simpan Jurnal</button>
-                    </div>
-                </div>
-
-                <!-- Filter Mingguan & Sortir Kelas -->
-                <div class="bg-white rounded-3xl p-4 shadow-card mb-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        ${classFilterBtns}
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0 bg-slate-50 p-1 rounded-2xl border border-slate-100">
-                        <button onclick="changeJurnalWeek(-1)" class="p-2 rounded-xl hover:bg-white text-slate-600 transition" title="Minggu Sebelumnya">
-                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                        </button>
-                        <span class="px-2 text-xs font-extrabold text-slate-700 min-w-[165px] text-center">${rangeLabel}</span>
-                        <button onclick="changeJurnalWeek(1)" class="p-2 rounded-xl hover:bg-white text-slate-600 transition" title="Minggu Berikutnya">
-                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                        </button>
-                        ${currentJurnalWeekOffset !== 0 ? `<button onclick="currentJurnalWeekOffset=0; renderJurnal();" class="px-2.5 py-1.5 rounded-xl bg-indigo-50 text-indigo-600 text-[11px] font-bold hover:bg-indigo-100">Minggu Ini</button>` : ''}
-                    </div>
-                </div>
-
-                <!-- Tabel Jurnal Per Minggu -->
-                <div class="bg-white rounded-3xl shadow-card overflow-hidden">
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slate-50 border-b border-slate-100 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
-                                    <th class="py-3.5 px-4 w-12 text-center">No</th>
-                                    <th class="py-3.5 px-4 min-w-[150px]">Hari / Tanggal</th>
-                                    <th class="py-3.5 px-4 w-24 text-center">Kelas</th>
-                                    <th class="py-3.5 px-4 w-24 text-center">Jam Ke-</th>
-                                    <th class="py-3.5 px-4 min-w-[200px]">Materi / Topik</th>
-                                    <th class="py-3.5 px-4 min-w-[160px]">Metode</th>
-                                    <th class="py-3.5 px-4 min-w-[180px]">Catatan</th>
-                                    <th class="py-3.5 px-4 w-16 text-center no-print">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100 text-sm">
-                                ${filtered.length ? filtered.map((j, idx) => `
-                                    <tr class="hover:bg-slate-50/70 transition">
-                                        <td class="py-3 px-4 text-center text-xs font-bold text-slate-400">${idx + 1}</td>
-                                        <td class="py-3 px-4 text-xs font-bold text-slate-700 whitespace-nowrap">${formatIndoShortDate(j.date)}</td>
-                                        <td class="py-3 px-4 text-center"><span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-[11px] font-extrabold">${j.kelas}</span></td>
-                                        <td class="py-3 px-4 text-center text-xs font-semibold text-slate-600">${j.jam}</td>
-                                        <td class="py-3 px-4 font-bold text-slate-800">${j.materi}</td>
-                                        <td class="py-3 px-4 text-xs text-slate-600">${j.metode || '-'}</td>
-                                        <td class="py-3 px-4 text-xs text-slate-500">${j.catatan || '-'}</td>
-                                        <td class="py-3 px-4 text-center no-print">
-                                            <button onclick="deleteAdminItem('jurnal','${j.id}')" class="p-1.5 rounded-lg text-slate-400 hover:bg-rose-50 hover:text-rose-500 transition" title="Hapus Jurnal">
-                                                <i data-lucide="trash-2" class="w-4 h-4 mx-auto"></i>
-                                            </button>
-                                        </td>
-                                    </tr>
-                                `).join('') : `<tr><td colspan="8" class="py-10 text-center text-xs text-slate-400">Tidak ada jurnal mengajar pada minggu ini${currentJurnalClassFilter !== 'ALL' ? ` untuk kelas <b>${currentJurnalClassFilter}</b>` : ''}.</td></tr>`}
-                            </tbody>
-                        </table>
+                    <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-base font-extrabold text-slate-800">Riwayat Jurnal Mengajar</h3>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="currentJurnalClassFilter='ALL'; renderJurnal();" class="px-3 py-1 rounded-xl text-[11px] font-bold ${currentJurnalClassFilter === 'ALL' ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">Semua</button>
+                                ${CLASSES.map(c => `<button onclick="currentJurnalClassFilter='${c}'; renderJurnal();" class="px-3 py-1 rounded-xl text-[11px] font-bold ${currentJurnalClassFilter === c ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">${c}</button>`).join('')}
+                            </div>
+                        </div>
+                        <div class="space-y-3">
+                            ${filtered.length ? filtered.map(j => `
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 flex items-start justify-between gap-3">
+                                    <div class="space-y-1">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-700 text-[10px] font-bold">${j.kelas}</span>
+                                            <span class="text-xs font-bold text-slate-500">${j.date} • Jam ${j.jam}</span>
+                                        </div>
+                                        <p class="text-sm font-extrabold text-slate-800">${j.materi}</p>
+                                        <p class="text-xs text-slate-600">${j.metode ? 'Metode: ' + j.metode : ''}${j.catatan ? ' • ' + j.catatan : ''}</p>
+                                    </div>
+                                    <button onclick="deleteAdminItem('jurnal','${j.id}')" class="text-slate-300 hover:text-rose-500 shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                </div>
+                            `).join('') : `<p class="text-center text-xs text-slate-400 py-6">Belum ada jurnal mengajar tercatat.</p>`}
+                        </div>
                     </div>
                 </div>`;
             lucide.createIcons();
         }
-
-        function addProta() {
-            const elemen = document.getElementById('prota-elemen').value.trim();
-            const materi = document.getElementById('prota-materi').value.trim();
-            const jp = document.getElementById('prota-jp').value.trim();
-            if (!materi) return showToast('Materi wajib diisi', 'error');
-            appData.prota.push({ id: 'p_' + Date.now(), grade: currentAdminGrade, elemen: elemen || 'Umum', materi, jp: jp || '-' });
-            saveData(); renderAdministrasi(); showToast(`PROTA Kelas ${gradeLabel(currentAdminGrade)} ditambahkan`);
-        }
-        function addPromes() {
-            const bab = document.getElementById('promes-bab')?.value.trim() || 'Bab 1';
-            const materi = document.getElementById('promes-materi').value.trim();
-            const jp = document.getElementById('promes-jp')?.value.trim() || '';
-            if (!materi) return showToast('Alur dan Tujuan Pembelajaran wajib diisi', 'error');
-            appData.promes.push({ id: 'pm_' + Date.now(), grade: currentAdminGrade, semester: currentPromesSemester, bab, materi, jp, weeks: {} });
-            saveData(); renderAdministrasi(); showToast(`Promes Kelas ${gradeLabel(currentAdminGrade)} ditambahkan`);
-        }
-        function togglePromesWeek(id, key) {
-            const item = appData.promes.find(p => p.id === id);
-            if (!item) return;
-            if (!item.weeks) item.weeks = {};
-            item.weeks[key] = !item.weeks[key];
-            saveData();
-            renderAdministrasi();
-        }
-        function updatePromesJP(id, val) {
-            const item = appData.promes.find(p => p.id === id);
-            if (!item) return;
-            item.jp = val.trim();
-            saveData();
-        }
-        function addModul() {
-            const judul = document.getElementById('modul-judul').value.trim();
-            const kelas = document.getElementById('modul-kelas').value.trim();
-            const tp = document.getElementById('modul-tp').value.trim();
-            const fileInput = document.getElementById('modul-file');
-            const file = fileInput && fileInput.files ? fileInput.files[0] : null;
-            if (!judul) return showToast('Judul modul wajib diisi', 'error');
-
-            const finalize = (fileName, fileType, fileData) => {
-                appData.modul.unshift({
-                    id: 'm_' + Date.now(),
-                    grade: currentAdminGrade,
-                    judul,
-                    kelas: kelas || `${gradeLabel(currentAdminGrade)} / Fase D`,
-                    tp: tp || '-',
-                    fileName, fileType, fileData
-                });
-                saveData();
-                renderAdministrasi();
-                showToast(`Modul Ajar Kelas ${gradeLabel(currentAdminGrade)} disimpan`);
-            };
-
-            if (file) {
-                if (file.size > 2 * 1024 * 1024) {
-                    return showToast('Ukuran file terlalu besar (maks. 2MB untuk penyimpanan lokal)', 'error');
-                }
-                const reader = new FileReader();
-                reader.onload = (e) => finalize(file.name, file.type, e.target.result);
-                reader.readAsDataURL(file);
-            } else {
-                finalize('', '', '');
-            }
-        }
-        function addKaldik() {
-            const judul = document.getElementById('kaldik-judul').value.trim();
-            const ta = document.getElementById('kaldik-ta').value.trim();
-            const fileInput = document.getElementById('kaldik-file');
-            const file = fileInput && fileInput.files ? fileInput.files[0] : null;
-            if (!judul) return showToast('Judul kalender pendidikan wajib diisi', 'error');
-            if (!file) return showToast('Pilih file foto atau PDF terlebih dahulu', 'error');
-            if (file.size > 2 * 1024 * 1024) {
-                return showToast('Ukuran file terlalu besar (maks. 2MB untuk penyimpanan lokal)', 'error');
-            }
-            if (!Array.isArray(appData.kaldik)) appData.kaldik = [];
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                appData.kaldik.unshift({
-                    id: 'kd_' + Date.now(),
-                    judul,
-                    ta: ta || 'TA 2026/2027',
-                    fileName: file.name,
-                    fileType: file.type,
-                    fileData: e.target.result
-                });
-                saveData();
-                renderAdministrasi();
-                showToast('Kalender Pendidikan berhasil diunggah');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function ensureRPEData(grade, sem) {
-            if (!appData.rpe) appData.rpe = {};
-            const key = `${grade}_${sem}`;
-            if (!appData.rpe[key]) {
-                const isGanjil = sem === 'Ganjil';
-                appData.rpe[key] = {
-                    ta: '2026/2027',
-                    jpPerPekan: 4,
-                    bulan: isGanjil
-                        ? [
-                            { nama: 'Juli 2026', pekan: 3 }, { nama: 'Agustus 2026', pekan: 4 },
-                            { nama: 'September 2026', pekan: 5 }, { nama: 'Oktober 2026', pekan: 4 },
-                            { nama: 'November 2026', pekan: 4 }, { nama: 'Desember 2026', pekan: 5 }
-                        ]
-                        : [
-                            { nama: 'Januari 2027', pekan: 4 }, { nama: 'Februari 2027', pekan: 4 },
-                            { nama: 'Maret 2027', pekan: 4 }, { nama: 'April 2027', pekan: 5 },
-                            { nama: 'Mei 2027', pekan: 4 }, { nama: 'Juni 2027', pekan: 4 }
-                        ],
-                    tidakEfektif: []
-                };
-            }
-            return appData.rpe[key];
-        }
-
         function updateRPEField(field, val) {
             const rpe = ensureRPEData(currentAdminGrade, currentRPESemester);
-            rpe[field] = field === 'jpPerPekan' ? (Number(val) || 0) : val;
+            rpe[field] = field === 'jpPerPekan' ? (Number(val) || 1) : val.trim();
             saveData();
             renderAdministrasi();
         }
