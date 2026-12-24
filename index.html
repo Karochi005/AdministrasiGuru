@@ -370,7 +370,7 @@
                                 <i data-lucide="user-plus" class="w-4 h-4"></i> Tambah Murid
                             </button>
                             <button onclick="exportPresensiCSV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-500 text-white text-xs font-bold hover:bg-emerald-600 transition">
-                                <i data-lucide="download" class="w-4 h-4"></i> Export CSV
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Excel
                             </button>
                         </div>
                     </div>
@@ -382,6 +382,7 @@
                             <div class="flex flex-wrap items-center gap-2 shrink-0">
                                 <button onclick="setPresensiSubTab('harian')" data-psub="harian" class="presensi-sub-btn px-4 py-2 rounded-xl text-xs font-bold transition">Presensi Harian</button>
                                 <button onclick="setPresensiSubTab('rekap')" data-psub="rekap" class="presensi-sub-btn px-4 py-2 rounded-xl text-xs font-bold transition">Rekap 1 Semester</button>
+                                <button onclick="setPresensiSubTab('nama')" data-psub="nama" class="presensi-sub-btn px-4 py-2 rounded-xl text-xs font-bold transition">Daftar Nama Murid</button>
                             </div>
                         </div>
                         <div id="presensi-harian-controls" class="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
@@ -418,7 +419,6 @@
                                         <th class="py-3.5 px-3 text-center w-16">S</th>
                                         <th class="py-3.5 px-3 text-center w-16">I</th>
                                         <th class="py-3.5 px-3 text-center w-16">A</th>
-                                        <th class="py-3.5 px-4 text-center w-20 no-print">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody id="presensi-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -431,25 +431,47 @@
                         <div id="presensi-rekap-container" class="overflow-x-auto"></div>
                     </div>
 
-                    <!-- Inline Large Excel Paste Box (DI BAWAH) -->
-                    <div class="bg-white rounded-3xl p-5 shadow-card border border-indigo-100/70 no-print">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                            <div class="flex items-center gap-2.5">
-                                <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                                    <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
-                                </div>
-                                <div>
-                                    <h3 class="text-sm font-extrabold text-slate-800">Paste Nama Murid Langsung dari Excel — Kelas <span id="inline-excel-class-label" class="text-indigo-600">VII-A</span></h3>
-                                    <p class="text-[11px] text-slate-500">Blok & Salin (Ctrl+C) kolom nama murid dari Excel lalu Tempel (Ctrl+V) di kotak besar ini. Nomor urut/tab otomatis dibersihkan.</p>
-                                </div>
+                    <!-- Daftar Nama Murid & Paste Excel Sub-menu -->
+                    <div id="presensi-nama-wrap" class="hidden space-y-5">
+                        <div class="bg-white rounded-3xl shadow-card overflow-hidden">
+                            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
+                                <h3 class="text-sm font-extrabold text-slate-800">Daftar Nama Murid — Kelas <span id="nama-list-class-label" class="text-indigo-600">VII-A</span></h3>
+                                <span id="nama-list-count-badge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-bold">0 Murid</span>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-slate-50 border-b border-slate-100 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
+                                            <th class="py-3.5 px-4 w-12 text-center">No</th>
+                                            <th class="py-3.5 px-4">Nama Murid</th>
+                                            <th class="py-3.5 px-4 text-center w-24 no-print">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="presensi-nama-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+                                </table>
                             </div>
                         </div>
-                        <textarea id="inline-excel-paste" rows="5" placeholder="Tempel (Paste) daftar nama murid dari Excel di sini (1 nama per baris)&#10;Contoh:&#10;1&#9;Andi Muhammad Fauzan&#10;2&#9;Siti Aisyah Rahmawati&#10;3&#9;La Ode Muhammad Rizky" class="w-full bg-slate-50 border-2 border-dashed border-indigo-200 rounded-2xl p-4 text-sm font-medium text-slate-700 focus:bg-white focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-50 transition mb-3"></textarea>
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-[11px] font-semibold text-slate-400">Otomatis masuk ke daftar kelas aktif tanpa perlu upload file.</span>
-                            <button onclick="importInlineExcelStudents()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white text-xs font-bold shadow-md shadow-indigo-200 hover:opacity-95 transition">
-                                <i data-lucide="user-plus" class="w-4 h-4"></i> Tambahkan Semua ke Kelas
-                            </button>
+
+                        <!-- Inline Large Excel Paste Box (DI BAWAH) -->
+                        <div class="bg-white rounded-3xl p-5 shadow-card border border-indigo-100/70 no-print">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                                        <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-extrabold text-slate-800">Paste Nama Murid Langsung dari Excel — Kelas <span id="inline-excel-class-label" class="text-indigo-600">VII-A</span></h3>
+                                        <p class="text-[11px] text-slate-500">Blok & Salin (Ctrl+C) kolom nama murid dari Excel lalu Tempel (Ctrl+V) di kotak besar ini. Nomor urut/tab otomatis dibersihkan.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <textarea id="inline-excel-paste" rows="5" placeholder="Tempel (Paste) daftar nama murid dari Excel di sini (1 nama per baris)&#10;Contoh:&#10;1&#9;Andi Muhammad Fauzan&#10;2&#9;Siti Aisyah Rahmawati&#10;3&#9;La Ode Muhammad Rizky" class="w-full bg-slate-50 border-2 border-dashed border-indigo-200 rounded-2xl p-4 text-sm font-medium text-slate-700 focus:bg-white focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-50 transition mb-3"></textarea>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="text-[11px] font-semibold text-slate-400">Otomatis masuk ke daftar kelas aktif tanpa perlu upload file.</span>
+                                <button onclick="importInlineExcelStudents()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white text-xs font-bold shadow-md shadow-indigo-200 hover:opacity-95 transition">
+                                    <i data-lucide="user-plus" class="w-4 h-4"></i> Tambahkan Semua ke Kelas
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -531,7 +553,7 @@
                                 <i data-lucide="target" class="w-4 h-4"></i> Kelola CP & TP
                             </button>
                             <button onclick="exportNilaiCSV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-500 text-white text-xs font-bold hover:bg-emerald-600 transition">
-                                <i data-lucide="download" class="w-4 h-4"></i> Export Rekap
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Excel
                             </button>
                             <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50 transition">
                                 <i data-lucide="printer" class="w-4 h-4"></i> Cetak
@@ -1499,6 +1521,8 @@
 
             const lbl = document.getElementById('inline-excel-class-label');
             if (lbl) lbl.textContent = appData.activeClass;
+            const namaLbl = document.getElementById('nama-list-class-label');
+            if (namaLbl) namaLbl.textContent = appData.activeClass;
 
             document.getElementById('presensi-class-tabs').innerHTML = CLASSES.map(c => {
                 const active = c === appData.activeClass;
@@ -1514,28 +1538,38 @@
             const rekapCtrl = document.getElementById('presensi-rekap-controls');
             const harianWrap = document.getElementById('presensi-harian-wrap');
             const rekapWrap = document.getElementById('presensi-rekap-wrap');
+            const namaWrap = document.getElementById('presensi-nama-wrap');
+
+            harianCtrl.classList.add('hidden');
+            rekapCtrl.classList.add('hidden');
+            rekapCtrl.classList.remove('flex');
+            harianWrap.classList.add('hidden');
+            rekapWrap.classList.add('hidden');
+            if (namaWrap) namaWrap.classList.add('hidden');
 
             if (currentPresensiSub === 'rekap') {
-                harianCtrl.classList.add('hidden');
                 rekapCtrl.classList.remove('hidden');
                 rekapCtrl.classList.add('flex');
-                harianWrap.classList.add('hidden');
                 rekapWrap.classList.remove('hidden');
                 renderPresensiRekapSemester();
                 lucide.createIcons();
                 return;
-            } else {
-                harianCtrl.classList.remove('hidden');
-                rekapCtrl.classList.add('hidden');
-                rekapCtrl.classList.remove('flex');
-                harianWrap.classList.remove('hidden');
-                rekapWrap.classList.add('hidden');
             }
+
+            if (currentPresensiSub === 'nama') {
+                if (namaWrap) namaWrap.classList.remove('hidden');
+                renderPresensiNamaMurid();
+                lucide.createIcons();
+                return;
+            }
+
+            harianCtrl.classList.remove('hidden');
+            harianWrap.classList.remove('hidden');
 
             const students = appData.students[appData.activeClass] || [];
             const tbody = document.getElementById('presensi-tbody');
             if (!students.length) {
-                tbody.innerHTML = `<tr><td colspan="8" class="py-12 text-center text-slate-400 text-sm">Belum ada siswa di kelas ${appData.activeClass}. Paste nama dari Excel di kotak bagian bawah.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="7" class="py-12 text-center text-slate-400 text-sm">Belum ada murid di kelas ${appData.activeClass}. Silakan tambahkan di sub menu <b>Daftar Nama Murid</b>.</td></tr>`;
                 lucide.createIcons();
                 return;
             }
@@ -1568,14 +1602,32 @@
                     <td class="py-3 px-3 text-center text-xs font-bold text-amber-500">${sk}</td>
                     <td class="py-3 px-3 text-center text-xs font-bold text-blue-600">${i}</td>
                     <td class="py-3 px-3 text-center text-xs font-bold text-rose-500">${a}</td>
-                    <td class="py-3 px-4 text-center no-print">
-                        <button onclick="deleteStudent('${s.id}')" class="p-1.5 rounded-lg text-slate-300 hover:bg-rose-50 hover:text-rose-500 transition" title="Hapus Siswa">
-                            <i data-lucide="trash-2" class="w-4 h-4 mx-auto"></i>
-                        </button>
-                    </td>
                 </tr>`;
             }).join('');
             lucide.createIcons();
+        }
+
+        function renderPresensiNamaMurid() {
+            const students = appData.students[appData.activeClass] || [];
+            const badge = document.getElementById('nama-list-count-badge');
+            if (badge) badge.textContent = `${students.length} Murid`;
+            const tbody = document.getElementById('presensi-nama-tbody');
+            if (!tbody) return;
+            if (!students.length) {
+                tbody.innerHTML = `<tr><td colspan="3" class="py-10 text-center text-slate-400 text-sm">Belum ada murid di kelas ${appData.activeClass}. Paste nama dari Excel di kotak bagian bawah.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = students.map((s, idx) => `
+                <tr class="hover:bg-slate-50/70 transition">
+                    <td class="py-3 px-4 text-center text-xs font-bold text-slate-400">${idx + 1}</td>
+                    <td class="py-3 px-4 font-bold text-slate-800 whitespace-nowrap">${s.name}</td>
+                    <td class="py-3 px-4 text-center no-print">
+                        <button onclick="deleteStudent('${s.id}')" class="p-1.5 rounded-lg text-slate-300 hover:bg-rose-50 hover:text-rose-500 transition" title="Hapus Murid">
+                            <i data-lucide="trash-2" class="w-4 h-4 mx-auto"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
         }
 
         function setAttendance(date, sid, status) {
@@ -1928,17 +1980,70 @@
             const cls = appData.activeClass;
             const gradeLevel = getGradeFromClass(cls);
             const tps = getCpTpObj(gradeLevel, currentNilaiSemester).tps || [];
-            let csv = `No,Nama Siswa,${tps.map(t => t.code).join(',')},Rata TP,Formatif,SLM,STS,SAS,Nilai Akhir,Total Bintang\n`;
-            (appData.students[cls] || []).forEach((s, i) => {
+            const header = ['No', 'Nama Murid', ...tps.map(t => t.code), 'Rata TP', 'Formatif', 'SLM', 'STS', 'SAS', 'Nilai Akhir', 'Total Bintang'];
+            const rows = (appData.students[cls] || []).map((s, i) => {
                 const g = getGrade(s.id);
                 const tpScores = tps.map(t => calcAvg(getTPDetail(s.id, t.id).l));
                 const tpAvg = calcAvg(tpScores);
                 const totalStars = calcTotalStarsForSemester(s.id, tps);
                 const parts = [tpAvg, Number(g.formatif), Number(g.slm), Number(g.sts), Number(g.sas)].filter(n => !isNaN(n) && n > 0);
                 const na = parts.length ? (parts.reduce((a, b) => a + b, 0) / parts.length).toFixed(1) : '';
-                csv += `${i + 1},"${s.name}",${tpScores.join(',')},${tpAvg},${g.formatif || ''},${g.slm || ''},${g.sts || ''},${g.sas || ''},${na},${totalStars}\n`;
+                return [i + 1, s.name, ...tpScores, tpAvg, g.formatif || '', g.slm || '', g.sts || '', g.sas || '', na, totalStars];
             });
-            downloadCSV(csv, `Rekap_Nilai_${cls}_${currentNilaiSemester}_SMPN14Baubau.csv`);
+            downloadExcel(header, rows, `Rekap_Nilai_${cls}_${currentNilaiSemester}_SMPN14Baubau.xls`, `Rekap Nilai Kelas ${cls} - Semester ${currentNilaiSemester}`);
+        }
+
+        function deleteStudent(sid) {
+            appData.students[appData.activeClass] = appData.students[appData.activeClass].filter(s => s.id !== sid);
+            saveData();
+            renderPresensi();
+            showToast('Data siswa dihapus', 'info');
+        }
+
+        function exportPresensiCSV() {
+            const cls = appData.activeClass;
+            const students = appData.students[cls] || [];
+            if (currentPresensiSub === 'rekap') {
+                const yearNum = Number(document.getElementById('rekap-year')?.value) || 2027;
+                const sem = document.getElementById('rekap-semester')?.value || 'Genap';
+                const months = getSemesterMonths(sem, yearNum);
+                const header = ['No', 'Nama Murid', 'Kelas'];
+                months.forEach(m => {
+                    header.push(`${m.label} H`, `${m.label} S`, `${m.label} I`, `${m.label} A`);
+                });
+                header.push('Total H', 'Total S', 'Total I', 'Total A', 'Persentase Hadir');
+                const rows = students.map((s, i) => {
+                    let totH = 0, totS = 0, totI = 0, totA = 0;
+                    const row = [i + 1, s.name, cls];
+                    months.forEach(m => {
+                        let h = 0, sk = 0, ii = 0, a = 0;
+                        Object.keys(appData.attendance).forEach(dk => {
+                            if (dk.startsWith(m.key)) {
+                                const st = appData.attendance[dk][s.id];
+                                if (st === 'H') h++;
+                                if (st === 'S') sk++;
+                                if (st === 'I') ii++;
+                                if (st === 'A') a++;
+                            }
+                        });
+                        totH += h; totS += sk; totI += ii; totA += a;
+                        row.push(h, sk, ii, a);
+                    });
+                    const total = totH + totS + totI + totA;
+                    const pct = total ? ((totH / total) * 100).toFixed(1) + '%' : '-';
+                    row.push(totH, totS, totI, totA, pct);
+                    return row;
+                });
+                downloadExcel(header, rows, `Rekap_Presensi_${cls}_${sem}_${yearNum}_SMPN14Baubau.xls`, `Rekap Presensi Kelas ${cls} (${sem} ${yearNum})`);
+                return;
+            }
+            const header = ['No', 'Nama Murid', 'Kelas', 'Total H', 'Total S', 'Total I', 'Total A'];
+            const rows = students.map((s, i) => {
+                let H = 0, S = 0, I = 0, A = 0;
+                Object.values(appData.attendance).forEach(r => { if (r[s.id] === 'H') H++; if (r[s.id] === 'S') S++; if (r[s.id] === 'I') I++; if (r[s.id] === 'A') A++; });
+                return [i + 1, s.name, cls, H, S, I, A];
+            });
+            downloadExcel(header, rows, `Rekap_Presensi_${cls}_SMPN14Baubau.xls`, `Rekap Presensi Kelas ${cls}`);
         }
 
         function deleteStudent(sid) {
@@ -2134,11 +2239,11 @@
                         </div>
                         <input id="modul-tp" placeholder="Tujuan Pembelajaran singkat..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs">
                         <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                            <label class="flex-1 flex items-center justify-center gap-2 border-2 border-dashed border-indigo-200 bg-indigo-50/40 hover:bg-indigo-50 rounded-2xl px-4 py-3 cursor-pointer transition">
+                            <input id="modul-file" type="file" accept="image/*,.pdf,application/pdf" class="sr-only" onchange="const f=this.files && this.files[0]; const lbl=document.getElementById('modul-file-label'); if(lbl) lbl.textContent = f ? f.name : 'Pilih File Foto (JPG/PNG) atau PDF (maks. 2MB)';">
+                            <button type="button" onclick="document.getElementById('modul-file').click()" class="flex-1 flex items-center justify-center gap-2 border-2 border-dashed border-indigo-200 bg-indigo-50/40 hover:bg-indigo-50 rounded-2xl px-4 py-3 cursor-pointer transition">
                                 <i data-lucide="upload-cloud" class="w-4 h-4 text-indigo-600"></i>
                                 <span id="modul-file-label" class="text-xs font-bold text-indigo-600">Pilih File Foto (JPG/PNG) atau PDF (maks. 2MB)</span>
-                                <input id="modul-file" type="file" accept="image/*,.pdf,application/pdf" class="hidden" onchange="const f=this.files[0]; document.getElementById('modul-file-label').textContent = f ? f.name : 'Pilih File Foto (JPG/PNG) atau PDF (maks. 2MB)';">
-                            </label>
+                            </button>
                             <button onclick="addModul()" class="bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white rounded-2xl px-6 py-3 text-xs font-bold shadow-sm hover:opacity-95 transition shrink-0">+ Simpan Modul</button>
                         </div>
                     </div>
@@ -2185,11 +2290,11 @@
                             <input id="kaldik-ta" placeholder="Tahun Ajaran / Semester (cth: TA 2026/2027)" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs">
                         </div>
                         <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                            <label class="flex-1 flex items-center justify-center gap-2 border-2 border-dashed border-indigo-200 bg-indigo-50/40 hover:bg-indigo-50 rounded-2xl px-4 py-3 cursor-pointer transition">
+                            <input id="kaldik-file" type="file" accept="image/*,.pdf,application/pdf" class="sr-only" onchange="const f=this.files && this.files[0]; const lbl=document.getElementById('kaldik-file-label'); if(lbl) lbl.textContent = f ? f.name : 'Pilih File Foto (JPG/PNG) atau PDF (maks. 2MB)';">
+                            <button type="button" onclick="document.getElementById('kaldik-file').click()" class="flex-1 flex items-center justify-center gap-2 border-2 border-dashed border-indigo-200 bg-indigo-50/40 hover:bg-indigo-50 rounded-2xl px-4 py-3 cursor-pointer transition">
                                 <i data-lucide="upload-cloud" class="w-4 h-4 text-indigo-600"></i>
                                 <span id="kaldik-file-label" class="text-xs font-bold text-indigo-600">Pilih File Foto (JPG/PNG) atau PDF (maks. 2MB)</span>
-                                <input id="kaldik-file" type="file" accept="image/*,.pdf,application/pdf" class="hidden" onchange="const f=this.files[0]; document.getElementById('kaldik-file-label').textContent = f ? f.name : 'Pilih File Foto (JPG/PNG) atau PDF (maks. 2MB)';">
-                            </label>
+                            </button>
                             <button onclick="addKaldik()" class="bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white rounded-2xl px-6 py-3 text-xs font-bold shadow-sm hover:opacity-95 transition shrink-0">+ Simpan Kaldik</button>
                         </div>
                     </div>
@@ -2237,8 +2342,8 @@
                 container.innerHTML = `
                     <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card mb-4 flex flex-wrap items-center justify-between gap-3 no-print">
                         <div class="flex flex-wrap items-center gap-2">
-                            <button onclick="currentRPESemester='Ganjil'; renderAdministrasi();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${currentRPESemester === 'Ganjil' ? 'bg-rose-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semester Ganjil</button>
-                            <button onclick="currentRPESemester='Genap'; renderAdministrasi();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${currentRPESemester === 'Genap' ? 'bg-rose-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semester Genap</button>
+                            <button onclick="currentRPESemester='Ganjil'; renderAdministrasi();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${currentRPESemester === 'Ganjil' ? 'bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semester Ganjil</button>
+                            <button onclick="currentRPESemester='Genap'; renderAdministrasi();" class="px-4 py-2 rounded-xl text-xs font-bold transition ${currentRPESemester === 'Genap' ? 'bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Semester Genap</button>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button onclick="setAdminSubTab('kaldik')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-600 text-xs font-bold hover:bg-indigo-100 transition">
@@ -2252,102 +2357,107 @@
 
                     <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-card max-w-4xl mx-auto border border-slate-100">
                         <div class="text-center mb-6">
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-rose-800 tracking-wide">RINCIAN MINGGU EFEKTIF</h3>
-                            <p class="text-sm font-bold text-slate-700 mt-0.5">Tahun Pelajaran <input type="text" value="${rpe.ta}" onchange="updateRPEField('ta', this.value)" class="w-28 text-center border-b border-dashed border-slate-300 focus:border-rose-500 outline-none bg-transparent font-bold"></p>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-bold mb-2">SMP Negeri 14 Baubau</span>
+                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-800 tracking-wide">RINCIAN MINGGU EFEKTIF</h3>
+                            <p class="text-sm font-semibold text-slate-500 mt-0.5">Tahun Pelajaran <input type="text" value="${rpe.ta}" onchange="updateRPEField('ta', this.value)" class="w-28 text-center border-b border-dashed border-indigo-300 focus:border-indigo-500 outline-none bg-transparent font-bold text-indigo-600"></p>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm font-semibold text-slate-700 mb-6 max-w-md">
-                            <div>Nama Sekolah</div><div>: SMP NEGERI 14 BAUBAU</div>
-                            <div>Mata Pelajaran</div><div>: MATEMATIKA</div>
-                            <div>Fase</div><div>: D</div>
-                            <div>Kelas</div><div>: ${gLabel}</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs sm:text-sm font-semibold text-slate-700 mb-6 max-w-md bg-slate-50/80 p-4 rounded-2xl border border-slate-100">
+                            <div class="text-slate-400">Nama Sekolah</div><div>: SMP NEGERI 14 BAUBAU</div>
+                            <div class="text-slate-400">Mata Pelajaran</div><div>: MATEMATIKA</div>
+                            <div class="text-slate-400">Fase</div><div>: D</div>
+                            <div class="text-slate-400">Kelas</div><div>: ${gLabel}</div>
                         </div>
 
-                        <h4 class="text-sm sm:text-base font-extrabold text-rose-800 uppercase mb-3">SEMESTER ${currentRPESemester}</h4>
+                        <h4 class="text-sm sm:text-base font-extrabold text-indigo-600 uppercase mb-3">SEMESTER ${currentRPESemester}</h4>
 
                         <!-- I. Jumlah Pekan Dalam Semester -->
                         <div class="mb-6">
                             <p class="text-xs sm:text-sm font-bold text-slate-800 mb-2">I. Jumlah Pekan Dalam Semester ${currentRPESemester}</p>
-                            <table class="w-full border-collapse text-xs sm:text-sm">
-                                <thead>
-                                    <tr class="bg-rose-400/90 text-white uppercase font-bold">
-                                        <th class="border border-rose-500/40 py-2 px-3 w-12 text-center">NO</th>
-                                        <th class="border border-rose-500/40 py-2 px-3 text-center">BULAN</th>
-                                        <th class="border border-rose-500/40 py-2 px-3 w-40 text-center">BANYAK PEKAN</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${rpe.bulan.map((b, i) => `
-                                        <tr>
-                                            <td class="border border-slate-300 py-1.5 px-3 text-center font-semibold">${i + 1}</td>
-                                            <td class="border border-slate-300 py-1.5 px-3 font-medium">
-                                                <input type="text" value="${b.nama}" onchange="updateRPEBulan(${i},'nama',this.value)" class="w-full bg-transparent outline-none">
-                                            </td>
-                                            <td class="border border-slate-300 py-1.5 px-3 text-center font-bold">
-                                                <input type="number" min="0" max="6" value="${b.pekan}" onchange="updateRPEBulan(${i},'pekan',this.value)" class="w-16 text-center bg-slate-50 border border-slate-200 rounded-lg py-0.5 font-bold">
-                                            </td>
+                            <div class="rounded-2xl overflow-hidden border border-slate-200">
+                                <table class="w-full border-collapse text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white uppercase font-bold">
+                                            <th class="py-2.5 px-3 w-12 text-center">NO</th>
+                                            <th class="py-2.5 px-3 text-center">BULAN</th>
+                                            <th class="py-2.5 px-3 w-40 text-center">BANYAK PEKAN</th>
                                         </tr>
-                                    `).join('')}
-                                    <tr class="bg-rose-100/80 font-extrabold text-slate-800">
-                                        <td colspan="2" class="border border-slate-300 py-2 px-3 text-center uppercase">JUMLAH PEKAN</td>
-                                        <td class="border border-slate-300 py-2 px-3 text-center">${totalPekan}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        ${rpe.bulan.map((b, i) => `
+                                            <tr class="hover:bg-slate-50/70">
+                                                <td class="py-2 px-3 text-center font-semibold text-slate-500">${i + 1}</td>
+                                                <td class="py-2 px-3 font-medium text-slate-800">
+                                                    <input type="text" value="${b.nama}" onchange="updateRPEBulan(${i},'nama',this.value)" class="w-full bg-transparent outline-none">
+                                                </td>
+                                                <td class="py-2 px-3 text-center font-bold">
+                                                    <input type="number" min="0" max="6" value="${b.pekan}" onchange="updateRPEBulan(${i},'pekan',this.value)" class="w-16 text-center bg-slate-50 border border-slate-200 rounded-xl py-1 font-bold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                                                </td>
+                                            </tr>
+                                        `).join('')}
+                                        <tr class="bg-indigo-50/80 font-extrabold text-indigo-700">
+                                            <td colspan="2" class="py-2.5 px-3 text-center uppercase">JUMLAH PEKAN</td>
+                                            <td class="py-2.5 px-3 text-center">${totalPekan}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
 
                         <!-- II. Jumlah Pekan Tidak Efektif -->
                         <div class="mb-6">
                             <div class="flex items-center justify-between mb-2">
                                 <p class="text-xs sm:text-sm font-bold text-slate-800">II. Jumlah Pekan Tidak Efektif Dalam Semester ${currentRPESemester}</p>
-                                <button onclick="addRPETidakEfektif()" class="px-3 py-1 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-bold hover:bg-rose-100 no-print">+ Tambah Kegiatan</button>
+                                <button onclick="addRPETidakEfektif()" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-600 text-[11px] font-bold hover:bg-indigo-100 no-print transition">+ Tambah Kegiatan</button>
                             </div>
-                            <table class="w-full border-collapse text-xs sm:text-sm">
-                                <thead>
-                                    <tr class="bg-rose-400/90 text-white uppercase font-bold">
-                                        <th class="border border-rose-500/40 py-2 px-3 w-12 text-center">NO</th>
-                                        <th class="border border-rose-500/40 py-2 px-3 text-center">KEGIATAN</th>
-                                        <th class="border border-rose-500/40 py-2 px-3 w-40 text-center">BANYAK PEKAN</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    ${rpe.tidakEfektif.map((t, i) => `
-                                        <tr>
-                                            <td class="border border-slate-300 py-1.5 px-3 text-center font-semibold">${i + 1}</td>
-                                            <td class="border border-slate-300 py-1.5 px-3">
-                                                <div class="flex items-center justify-between gap-2">
-                                                    <input type="text" value="${t.kegiatan}" onchange="updateRPETidakEfektif(${i},'kegiatan',this.value)" class="w-full bg-transparent outline-none font-medium">
-                                                    <button onclick="deleteRPETidakEfektif(${i})" class="text-slate-300 hover:text-rose-500 no-print"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                                                </div>
-                                            </td>
-                                            <td class="border border-slate-300 py-1.5 px-3 text-center font-bold">
-                                                <input type="number" min="0" max="20" value="${t.pekan}" onchange="updateRPETidakEfektif(${i},'pekan',this.value)" class="w-16 text-center bg-slate-50 border border-slate-200 rounded-lg py-0.5 font-bold">
-                                            </td>
+                            <div class="rounded-2xl overflow-hidden border border-slate-200">
+                                <table class="w-full border-collapse text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white uppercase font-bold">
+                                            <th class="py-2.5 px-3 w-12 text-center">NO</th>
+                                            <th class="py-2.5 px-3 text-center">KEGIATAN</th>
+                                            <th class="py-2.5 px-3 w-40 text-center">BANYAK PEKAN</th>
                                         </tr>
-                                    `).join('')}
-                                    <tr class="bg-rose-100/80 font-extrabold text-slate-800">
-                                        <td colspan="2" class="border border-slate-300 py-2 px-3 text-center uppercase">JUMLAH PEKAN</td>
-                                        <td class="border border-slate-300 py-2 px-3 text-center">${totalTidakEfektif}</td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                        ${rpe.tidakEfektif.map((t, i) => `
+                                            <tr class="hover:bg-slate-50/70">
+                                                <td class="py-2 px-3 text-center font-semibold text-slate-500">${i + 1}</td>
+                                                <td class="py-2 px-3">
+                                                    <div class="flex items-center justify-between gap-2">
+                                                        <input type="text" value="${t.kegiatan}" onchange="updateRPETidakEfektif(${i},'kegiatan',this.value)" class="w-full bg-transparent outline-none font-medium text-slate-800">
+                                                        <button onclick="deleteRPETidakEfektif(${i})" class="text-slate-300 hover:text-rose-500 no-print"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                                                    </div>
+                                                </td>
+                                                <td class="py-2 px-3 text-center font-bold">
+                                                    <input type="number" min="0" max="20" value="${t.pekan}" onchange="updateRPETidakEfektif(${i},'pekan',this.value)" class="w-16 text-center bg-slate-50 border border-slate-200 rounded-xl py-1 font-bold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-200">
+                                                </td>
+                                            </tr>
+                                        `).join('')}
+                                        <tr class="bg-indigo-50/80 font-extrabold text-indigo-700">
+                                            <td colspan="2" class="py-2.5 px-3 text-center uppercase">JUMLAH PEKAN</td>
+                                            <td class="py-2.5 px-3 text-center">${totalTidakEfektif}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
 
                         <!-- III. Jumlah Pekan Efektif -->
-                        <div class="mb-5 text-xs sm:text-sm space-y-1">
+                        <div class="mb-4 p-4 rounded-2xl bg-slate-50/80 border border-slate-100 text-xs sm:text-sm space-y-1">
                             <p class="font-bold text-slate-800">III. Jumlah Pekan Efektif Dalam Semester ${currentRPESemester}</p>
-                            <p class="pl-5 text-slate-700">Jumlah pekan dalam semester ${currentRPESemester.toLowerCase()} &ndash; jumlah pekan tidak efektif dalam semester ${currentRPESemester.toLowerCase()}</p>
-                            <p class="pl-5 font-semibold text-slate-800">= ${totalPekan} pekan &ndash; ${totalTidakEfektif} pekan</p>
-                            <p class="pl-5 font-extrabold text-rose-800">= ${pekanEfektif} pekan efektif</p>
+                            <p class="pl-5 text-slate-600">Jumlah pekan dalam semester ${currentRPESemester.toLowerCase()} &ndash; jumlah pekan tidak efektif dalam semester ${currentRPESemester.toLowerCase()}</p>
+                            <p class="pl-5 font-semibold text-slate-700">= ${totalPekan} pekan &ndash; ${totalTidakEfektif} pekan</p>
+                            <p class="pl-5 font-extrabold text-indigo-600">= ${pekanEfektif} pekan efektif</p>
                         </div>
 
                         <!-- IV. Jumlah Jam Pelajaran -->
-                        <div class="text-xs sm:text-sm space-y-1">
+                        <div class="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100 text-xs sm:text-sm space-y-1">
                             <p class="font-bold text-slate-800">IV. Jumlah Jam Pelajaran Dalam Semester ${currentRPESemester}</p>
-                            <p class="pl-5 text-slate-700">Jumlah pekan efektif &times; jam pelajaran per pekan</p>
-                            <p class="pl-5 font-semibold text-slate-800 flex items-center gap-1.5 flex-wrap">
+                            <p class="pl-5 text-slate-600">Jumlah pekan efektif &times; jam pelajaran per pekan</p>
+                            <p class="pl-5 font-semibold text-slate-700 flex items-center gap-1.5 flex-wrap">
                                 = ${pekanEfektif} pekan efektif &times;
-                                <input type="number" min="1" max="12" value="${rpe.jpPerPekan}" onchange="updateRPEField('jpPerPekan', this.value)" class="w-14 text-center bg-slate-50 border border-slate-200 rounded-lg py-0.5 font-extrabold text-indigo-700">
+                                <input type="number" min="1" max="12" value="${rpe.jpPerPekan}" onchange="updateRPEField('jpPerPekan', this.value)" class="w-14 text-center bg-white border border-indigo-200 rounded-xl py-0.5 font-extrabold text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-200">
                                 jp
                             </p>
                             <p class="pl-5 font-extrabold text-indigo-700 text-base">= ${totalJP} jp</p>
@@ -3024,6 +3134,20 @@
         }
 
         // Utilities
+        function downloadExcel(headers, rows, filename, title = '') {
+            const esc = v => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const thead = `<tr>${headers.map(h => `<th style="background:#6366f1;color:#ffffff;font-weight:bold;border:1px solid #cbd5e1;padding:8px 10px;text-align:center;">${esc(h)}</th>`).join('')}</tr>`;
+            const tbody = rows.map(r => `<tr>${r.map((cell, idx) => `<td style="border:1px solid #cbd5e1;padding:6px 10px;text-align:${idx === 1 ? 'left' : 'center'};">${esc(cell)}</td>`).join('')}</tr>`).join('');
+            const titleRow = title ? `<tr><th colspan="${headers.length}" style="font-size:14px;font-weight:bold;padding:10px;text-align:left;background:#f8fafc;border:1px solid #cbd5e1;">${esc(title)} - SMP Negeri 14 Baubau</th></tr>` : '';
+            const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"></head><body><table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;"><thead>${titleRow}${thead}</thead><tbody>${tbody}</tbody></table></body></html>`;
+            const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = filename; a.click();
+            URL.revokeObjectURL(url);
+            showToast(`File Excel ${filename} berhasil diunduh`);
+        }
+
         function downloadCSV(content, filename) {
             const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
