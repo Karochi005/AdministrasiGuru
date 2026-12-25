@@ -336,200 +336,89 @@
                     </div>
                 </section>
 
-                <!-- ========== VIEW 2: DAFTAR HADIR MURID ========== -->
-                <section id="view-presensi" class="view-section hidden space-y-5">
+                <!-- ========== VIEW: CP & TP ========== -->
+                <section id="view-cptp" class="view-section hidden space-y-5">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
-                            <h2 class="text-2xl font-extrabold text-slate-800">Daftar Hadir Murid</h2>
+                            <h2 class="text-2xl font-extrabold text-slate-800">CP & TP</h2>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2.5 no-print">
-                            <button onclick="openModal('modal-excel-paste')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white text-xs font-bold shadow-md shadow-indigo-200 hover:opacity-95 transition">
-                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Input dari Excel
-                            </button>
-                            <button onclick="openModal('modal-add-siswa')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white text-slate-700 border border-slate-200 text-xs font-bold hover:bg-slate-50 transition">
-                                <i data-lucide="user-plus" class="w-4 h-4"></i> Tambah Murid
-                            </button>
-                            <button onclick="exportPresensiCSV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-500 text-white text-xs font-bold hover:bg-emerald-600 transition">
-                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export Excel
-                            </button>
+                        <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-2xl shadow-card no-print">
+                            <button onclick="setCPTPSubTab('cp')" data-sub="cp" class="cptp-sub-btn px-4 py-2 rounded-xl text-xs font-bold transition">Capaian Pembelajaran (CP)</button>
+                            <button onclick="setCPTPSubTab('tp')" data-sub="tp" class="cptp-sub-btn px-4 py-2 rounded-xl text-xs font-bold transition">Tujuan Pembelajaran (TP)</button>
                         </div>
                     </div>
 
-                    <!-- Class Tabs & Date Picker -->
-                    <div class="bg-white rounded-3xl p-4 shadow-card space-y-3">
-                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                            <div class="flex flex-wrap gap-2" id="presensi-class-tabs"></div>
-                            <div class="flex flex-wrap items-center gap-2 shrink-0">
-                                <button onclick="setPresensiSubTab('harian')" data-psub="harian" class="presensi-sub-btn px-4 py-2 rounded-xl text-xs font-bold transition">Presensi Harian</button>
-                                <button onclick="setPresensiSubTab('rekap')" data-psub="rekap" class="presensi-sub-btn px-4 py-2 rounded-xl text-xs font-bold transition">Rekap 1 Semester</button>
-                                <button onclick="setPresensiSubTab('nama')" data-psub="nama" class="presensi-sub-btn px-4 py-2 rounded-xl text-xs font-bold transition">Daftar Nama Murid</button>
-                            </div>
+                    <!-- Panel CP (Keseluruhan tanpa opsi kelas/semester) -->
+                    <div id="cptp-panel-cp" class="bg-white rounded-3xl p-5 sm:p-6 shadow-card space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <h3 class="text-base font-extrabold text-slate-800">Capaian Pembelajaran Matematika Fase D</h3>
+                            <button onclick="saveCPElements()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white text-xs font-bold shadow-sm hover:opacity-95 transition">Simpan Perubahan CP</button>
                         </div>
-                        <div id="presensi-harian-controls" class="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
-                            <label class="text-xs font-bold text-slate-500">Tanggal:</label>
-                            <input type="date" id="presensi-date" onchange="renderPresensi()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-200">
-                            <button onclick="markAllHadir()" class="px-3 py-2 rounded-xl bg-emerald-50 text-emerald-600 text-xs font-bold hover:bg-emerald-100 transition">
-                                Semua Hadir
-                            </button>
-                        </div>
-                        <div id="presensi-rekap-controls" class="hidden flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-slate-100">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <label class="text-xs font-bold text-slate-500">Tahun Ajaran:</label>
-                                <input type="number" id="rekap-year" value="2027" min="2020" max="2035" onchange="renderPresensi()" class="w-24 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-200">
-                                <label class="text-xs font-bold text-slate-500 ml-1">Semester:</label>
-                                <select id="rekap-semester" onchange="renderPresensi()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none">
-                                    <option value="Genap" selected>Genap (Januari – Juni)</option>
-                                    <option value="Ganjil">Ganjil (Juli – Desember)</option>
-                                </select>
-                            </div>
-                            <span id="rekap-semester-badge" class="px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-bold">TA 2026/2027 • Genap (Jan–Jun 2027)</span>
-                        </div>
+                        <div id="cp-elements-container" class="space-y-3"></div>
                     </div>
 
-                    <!-- Attendance Table (DI ATAS) -->
-                    <div id="presensi-harian-wrap" class="bg-white rounded-3xl shadow-card overflow-hidden">
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="bg-slate-50 border-b border-slate-100 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
-                                        <th class="py-3.5 px-4 w-12 text-center">No</th>
-                                        <th class="py-3.5 px-4 min-w-[200px]">Nama Murid</th>
-                                        <th class="py-3.5 px-4 text-center min-w-[220px]">Status Kehadiran</th>
-                                        <th class="py-3.5 px-3 text-center w-16">H</th>
-                                        <th class="py-3.5 px-3 text-center w-16">S</th>
-                                        <th class="py-3.5 px-3 text-center w-16">I</th>
-                                        <th class="py-3.5 px-3 text-center w-16">A</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="presensi-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <!-- Semester Recap Table -->
-                    <div id="presensi-rekap-wrap" class="hidden bg-white rounded-3xl shadow-card overflow-hidden">
-                        <div id="presensi-rekap-container" class="overflow-x-auto"></div>
-                    </div>
-
-                    <!-- Daftar Nama Murid & Paste Excel Sub-menu -->
-                    <div id="presensi-nama-wrap" class="hidden space-y-5">
-                        <div class="bg-white rounded-3xl shadow-card overflow-hidden">
-                            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
-                                <h3 class="text-sm font-extrabold text-slate-800">Daftar Nama Murid — Kelas <span id="nama-list-class-label" class="text-indigo-600">VII-A</span></h3>
-                                <span id="nama-list-count-badge" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-bold">0 Murid</span>
-                            </div>
-                            <div class="overflow-x-auto">
-                                <table class="w-full text-left border-collapse">
-                                    <thead>
-                                        <tr class="bg-slate-50 border-b border-slate-100 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
-                                            <th class="py-3.5 px-4 w-12 text-center">No</th>
-                                            <th class="py-3.5 px-4">Nama Murid</th>
-                                            <th class="py-3.5 px-4 text-center w-24 no-print">Aksi</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="presensi-nama-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                        <!-- Inline Large Excel Paste Box (DI BAWAH) -->
-                        <div class="bg-white rounded-3xl p-5 shadow-card border border-indigo-100/70 no-print">
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                                        <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
-                                    </div>
-                                    <div>
-                                        <h3 class="text-sm font-extrabold text-slate-800">Paste Nama Murid Langsung dari Excel — Kelas <span id="inline-excel-class-label" class="text-indigo-600">VII-A</span></h3>
-                                        <p class="text-[11px] text-slate-500">Blok & Salin (Ctrl+C) kolom nama murid dari Excel lalu Tempel (Ctrl+V) di kotak besar ini. Nomor urut/tab otomatis dibersihkan.</p>
-                                    </div>
+                    <!-- Panel TP (Dengan opsi kelas, semester & pengelompokan Lingkup Materi) -->
+                    <div id="cptp-panel-tp" class="hidden space-y-5">
+                        <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-card flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <div class="flex items-center gap-2">
+                                    <label class="text-xs font-bold text-slate-500">Kelas:</label>
+                                    <select id="cptp-grade-select" onchange="onCPTPFilterChange()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none">
+                                        <option value="7">Kelas VII</option>
+                                        <option value="8">Kelas VIII</option>
+                                        <option value="9">Kelas IX</option>
+                                    </select>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <label class="text-xs font-bold text-slate-500">Semester:</label>
+                                    <select id="cptp-semester-select" onchange="onCPTPFilterChange()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none">
+                                        <option value="Ganjil">Ganjil</option>
+                                        <option value="Genap">Genap</option>
+                                    </select>
                                 </div>
                             </div>
-                            <textarea id="inline-excel-paste" rows="5" placeholder="Tempel (Paste) daftar nama murid dari Excel di sini (1 nama per baris)&#10;Contoh:&#10;1&#9;Andi Muhammad Fauzan&#10;2&#9;Siti Aisyah Rahmawati&#10;3&#9;La Ode Muhammad Rizky" class="w-full bg-slate-50 border-2 border-dashed border-indigo-200 rounded-2xl p-4 text-sm font-medium text-slate-700 focus:bg-white focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-50 transition mb-3"></textarea>
-                            <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span class="text-[11px] font-semibold text-slate-400">Otomatis masuk ke daftar kelas aktif tanpa perlu upload file.</span>
-                                <button onclick="importInlineExcelStudents()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white text-xs font-bold shadow-md shadow-indigo-200 hover:opacity-95 transition">
-                                    <i data-lucide="user-plus" class="w-4 h-4"></i> Tambahkan Semua ke Kelas
+                            <span id="cptp-badge-info" class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-bold">Kelas VII (7) • Ganjil</span>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card space-y-4">
+                            <h3 class="text-base font-extrabold text-slate-800">Tambah Tujuan Pembelajaran (Manual)</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-3.5 bg-slate-50 rounded-2xl border border-slate-100">
+                                <input id="new-tp-lingkup" type="text" placeholder="Lingkup Materi (cth: Bilangan Bulat)" class="sm:col-span-3 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                                <input id="new-tp-code" type="text" placeholder="Kode (cth: TP1)" class="sm:col-span-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                                <input id="new-tp-desc" type="text" placeholder="Deskripsi Tujuan Pembelajaran..." class="sm:col-span-5 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold">
+                                <button onclick="addNewTP()" class="sm:col-span-2 bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white rounded-xl px-3 py-2 text-xs font-bold">+ Tambah TP</button>
+                            </div>
+                            <div id="cptp-list" class="space-y-4"></div>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-5 shadow-card border border-indigo-100/70 space-y-3 no-print">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                                    <i data-lucide="clipboard-paste" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-sm font-extrabold text-slate-800">Paste Lingkup Materi & Daftar TP Sekaligus</h3>
+                                    <p class="text-[11px] text-slate-500">Tempel teks berisi judul Lingkup Materi dan daftar TP bernomor (1. 2. dst.), nanti sistem akan menyusunnya otomatis per Lingkup Materi.</p>
+                                </div>
+                            </div>
+                            <textarea id="bulk-tp-paste" rows="5" placeholder="Contoh:&#10;Bilangan Bulat&#10;1. Menjelaskan dan melakukan operasi hitung bilangan bulat.&#10;2. Menyelesaikan masalah kontekstual bilangan bulat." class="w-full bg-slate-50 border-2 border-dashed border-indigo-200 rounded-2xl p-4 text-sm font-medium text-slate-700 focus:bg-white focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-50 transition"></textarea>
+                            <div class="flex justify-end">
+                                <button onclick="importBulkTPFromPaste()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white text-xs font-bold shadow-md shadow-indigo-200 hover:opacity-95 transition">
+                                    <i data-lucide="wand-2" class="w-4 h-4"></i> Susun & Tambahkan TP
                                 </button>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- ========== VIEW: CP & TP (1 SEMESTER) ========== -->
-                <section id="view-cptp" class="view-section hidden space-y-5">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                        <div>
-                            <h2 class="text-2xl font-extrabold text-slate-800">CP & TP</h2>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-2xl shadow-card">
-                            <button onclick="setCPTPSubTab('cp')" data-sub="cp" class="cptp-sub-btn px-4 py-2 rounded-xl text-xs font-bold transition">Capaian Pembelajaran (CP)</button>
-                            <button onclick="setCPTPSubTab('tp')" data-sub="tp" class="cptp-sub-btn px-4 py-2 rounded-xl text-xs font-bold transition">Tujuan Pembelajaran (TP)</button>
-                        </div>
-                    </div>
-
-                    <!-- TAB 1: CP (Keseluruhan tanpa opsi kelas/semester) -->
-                    <div id="cptp-panel-cp" class="bg-white rounded-3xl p-5 sm:p-6 shadow-card">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                            <h3 class="text-base font-extrabold text-slate-800 flex items-center gap-2">
-                                <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center"><i data-lucide="book-marked" class="w-4 h-4"></i></span>
-                                Capaian Pembelajaran (CP) Matematika Fase D
-                            </h3>
-                            <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-bold">Berlaku Umum (Semua Kelas VII, VIII & IX)</span>
-                        </div>
-                        <div id="cp-elements-container" class="space-y-3 mb-4"></div>
-                        <div class="flex justify-end">
-                            <button onclick="saveCPElements()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#8b78f6] to-[#6366f1] text-white text-xs font-bold shadow-md shadow-indigo-200 hover:opacity-95 transition">
-                                <i data-lucide="save" class="w-4 h-4"></i> Simpan Semua Elemen CP
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- TAB 2: TP (Dengan opsi Kelas, Semester & Pengelompokan per Lingkup Materi) -->
-                    <div id="cptp-panel-tp" class="hidden bg-white rounded-3xl p-5 sm:p-6 shadow-card">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
-                            <div>
-                                <h3 class="text-base font-extrabold text-slate-800 flex items-center gap-2">
-                                    <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center"><i data-lucide="target" class="w-4 h-4"></i></span>
-                                    Daftar Tujuan Pembelajaran (TP) per Lingkup Materi
-                                </h3>
-                                <p class="text-xs text-slate-400 mt-0.5">Otomatis tersinkronisasi ke Menu Nilai (Latihan L1-L5 & Rekap Nilai Akhir).</p>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2 bg-slate-50 p-1.5 rounded-2xl border border-slate-100">
-                                <select id="cptp-grade-select" onchange="onCPTPFilterChange()" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-bold text-slate-700 focus:outline-none">
-                                    <option value="7">Kelas VII (7)</option>
-                                    <option value="8">Kelas VIII (8)</option>
-                                    <option value="9">Kelas IX (9)</option>
-                                </select>
-                                <select id="cptp-semester-select" onchange="onCPTPFilterChange()" class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs font-bold text-slate-700 focus:outline-none">
-                                    <option value="Ganjil">Semester Ganjil</option>
-                                    <option value="Genap">Semester Genap</option>
-                                </select>
-                                <span id="cptp-badge-info" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-600 text-[11px] font-bold">Kelas VII (7) • Ganjil</span>
-                            </div>
-                        </div>
-
-                        <!-- Add New TP Form -->
-                        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 mb-5 p-3.5 bg-slate-50 rounded-2xl border border-slate-100">
-                            <input id="new-tp-lingkup" type="text" placeholder="Lingkup Materi (cth: Bilangan Bulat)" class="sm:col-span-3 bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-200">
-                            <input id="new-tp-code" type="text" placeholder="Kode (cth: TP4)" class="sm:col-span-2 bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-indigo-200">
-                            <input id="new-tp-desc" type="text" placeholder="Deskripsi Tujuan Pembelajaran..." class="sm:col-span-5 bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-indigo-200">
-                            <button onclick="addNewTP()" class="sm:col-span-2 bg-gradient-to-r from-[#ff9a76] to-[#fb7185] text-white rounded-xl px-4 py-2.5 text-xs font-bold shadow-sm hover:opacity-95 transition">+ Tambah TP</button>
-                        </div>
-
-                        <div id="cptp-list" class="space-y-4"></div>
-                    </div>
-                </section>
-
-                <!-- ========== VIEW 3: NILAI SISWA ========== -->
-                <!-- ========== VIEW 3: NILAI MURID ========== -->
+                <!-- ========== VIEW: NILAI MURID ========== -->
                 <section id="view-nilai" class="view-section hidden space-y-5">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
                             <h2 class="text-2xl font-extrabold text-slate-800">Nilai Murid</h2>
                         </div>
-                        <div class="flex flex-wrap items-center gap-2.5 no-print">
-                            <button onclick="switchTab('cptp')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-50 text-indigo-600 text-xs font-bold hover:bg-indigo-100 transition">
+                        <div class="flex flex-wrap items-center gap-2 no-print">
+                            <button onclick="switchTab('cptp', 'tp')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-indigo-50 text-indigo-600 text-xs font-bold hover:bg-indigo-100 transition">
                                 <i data-lucide="target" class="w-4 h-4"></i> Kelola CP & TP
                             </button>
                             <button onclick="exportNilaiCSV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-500 text-white text-xs font-bold hover:bg-emerald-600 transition">
@@ -541,62 +430,56 @@
                         </div>
                     </div>
 
-                    <!-- Class, Semester & Category Selectors -->
                     <div class="bg-white rounded-3xl p-4 shadow-card space-y-3">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                             <div class="flex flex-wrap gap-2" id="nilai-class-tabs"></div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-bold text-slate-400">Semester:</span>
-                                <select id="nilai-semester-select" onchange="onNilaiSemesterChange()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold text-slate-700">
+                            <div class="flex items-center gap-2 shrink-0">
+                                <label class="text-xs font-bold text-slate-500">Semester:</label>
+                                <select id="nilai-semester-select" onchange="onNilaiSemesterChange()" class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-700 focus:outline-none">
                                     <option value="Ganjil">Ganjil</option>
                                     <option value="Genap">Genap</option>
                                 </select>
                             </div>
                         </div>
-                        <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100" id="nilai-category-tabs">
+                        <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-100">
                             <button onclick="setNilaiSubTab('tp')" data-sub="tp" class="nilai-sub-btn px-4 py-2 rounded-xl text-xs font-bold transition">Latihan Harian & Bintang (per TP)</button>
                             <button onclick="setNilaiSubTab('formatif')" data-sub="formatif" class="nilai-sub-btn px-4 py-2 rounded-xl text-xs font-bold transition">Formatif & SLM</button>
                             <button onclick="setNilaiSubTab('semester')" data-sub="semester" class="nilai-sub-btn px-4 py-2 rounded-xl text-xs font-bold transition">STS & SAS</button>
                             <button onclick="setNilaiSubTab('rekap')" data-sub="rekap" class="nilai-sub-btn px-4 py-2 rounded-xl text-xs font-bold transition">Rekap Nilai Akhir & Total Bintang</button>
                         </div>
-                        <!-- TP Selector (Only visible on 'tp' sub-tab) -->
-                        <div id="nilai-tp-selector-wrap" class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100"></div>
+                        <div id="nilai-tp-selector-wrap" class="flex flex-wrap gap-2 pt-2"></div>
                     </div>
 
-                    <!-- Grades Table Container -->
                     <div class="bg-white rounded-3xl shadow-card overflow-hidden">
                         <div id="nilai-table-container" class="overflow-x-auto"></div>
                     </div>
                 </section>
 
-                <!-- ========== VIEW 4: ADMINISTRASI GURU ========== -->
+                <!-- ========== VIEW: ADMINISTRASI GURU ========== -->
                 <section id="view-administrasi" class="view-section hidden space-y-5">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
                             <h2 class="text-2xl font-extrabold text-slate-800">Administrasi Guru</h2>
                         </div>
-                        <!-- Filter Jenjang Kelas -->
-                        <div class="flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-2xl shadow-card" id="admin-grade-tabs">
-                            <button onclick="setAdminGrade('7')" data-grade="7" class="admin-grade-btn px-4 py-2 rounded-xl text-xs font-bold transition">Kelas VII (7)</button>
-                            <button onclick="setAdminGrade('8')" data-grade="8" class="admin-grade-btn px-4 py-2 rounded-xl text-xs font-bold transition">Kelas VIII (8)</button>
-                            <button onclick="setAdminGrade('9')" data-grade="9" class="admin-grade-btn px-4 py-2 rounded-xl text-xs font-bold transition">Kelas IX (9)</button>
+                        <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-2xl shadow-card">
+                            <button onclick="setAdminGrade('7')" data-grade="7" class="admin-grade-btn px-4 py-2 rounded-xl text-xs font-bold transition">Kelas VII</button>
+                            <button onclick="setAdminGrade('8')" data-grade="8" class="admin-grade-btn px-4 py-2 rounded-xl text-xs font-bold transition">Kelas VIII</button>
+                            <button onclick="setAdminGrade('9')" data-grade="9" class="admin-grade-btn px-4 py-2 rounded-xl text-xs font-bold transition">Kelas IX</button>
                         </div>
                     </div>
 
-                    <!-- Sub Tabs -->
-                    <div class="bg-white rounded-3xl p-2 shadow-card inline-flex flex-wrap gap-1.5" id="admin-sub-tabs">
+                    <div class="flex flex-wrap gap-2 bg-white p-2 rounded-3xl shadow-card">
                         <button onclick="setAdminSubTab('prota')" data-sub="prota" class="admin-sub-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition">PROTA</button>
                         <button onclick="setAdminSubTab('promes')" data-sub="promes" class="admin-sub-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition">Promes</button>
-                        <button onclick="setAdminSubTab('modul')" data-sub="modul" class="admin-sub-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition">Modul Ajar (Foto/PDF)</button>
-                        <button onclick="setAdminSubTab('kaldik')" data-sub="kaldik" class="admin-sub-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition">Kalender Pendidikan (Foto/PDF)</button>
+                        <button onclick="setAdminSubTab('modul')" data-sub="modul" class="admin-sub-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition">Modul Ajar</button>
+                        <button onclick="setAdminSubTab('kaldik')" data-sub="kaldik" class="admin-sub-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition">Kalender Pendidikan</button>
                         <button onclick="setAdminSubTab('rpe')" data-sub="rpe" class="admin-sub-btn px-4 py-2.5 rounded-2xl text-xs font-bold transition">Rincian Pekan Efektif</button>
                     </div>
 
-                    <!-- Dynamic Admin Content -->
                     <div id="admin-content"></div>
                 </section>
 
-                <!-- ========== VIEW: JURNAL MENGAJAR (MENU MANDIRI) ========== -->
+                <!-- ========== VIEW: JURNAL MENGAJAR ========== -->
                 <section id="view-jurnal" class="view-section hidden space-y-5">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
@@ -606,31 +489,29 @@
                     <div id="jurnal-content"></div>
                 </section>
 
-                <!-- ========== VIEW 5: GURU WALI ========== -->
+                <!-- ========== VIEW: GURU WALI ========== -->
                 <section id="view-wali" class="view-section hidden space-y-5">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div>
-                            <h2 class="text-2xl font-extrabold text-slate-800">Guru Wali &amp; Pendampingan</h2>
+                            <h2 class="text-2xl font-extrabold text-slate-800">Guru Wali & Pendampingan</h2>
                         </div>
-                        <div class="flex flex-wrap gap-2.5">
+                        <div class="flex flex-wrap items-center gap-2 no-print">
                             <button onclick="openModal('modal-add-wali')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-50 transition">
                                 <i data-lucide="user-plus" class="w-4 h-4"></i> Tambah Murid Bimbingan
                             </button>
-                            <button onclick="openModal('modal-log-wali')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#ff9a76] to-[#fb7185] text-white text-xs font-bold shadow-md shadow-orange-200 hover:opacity-95 transition">
-                                <i data-lucide="plus" class="w-4 h-4"></i> Catat Bimbingan Baru
+                            <button onclick="openModal('modal-log-wali')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#ff9a76] to-[#fb7185] text-white text-xs font-bold shadow-sm hover:opacity-95 transition">
+                                <i data-lucide="plus" class="w-4 h-4"></i> Catat Bimbingan
                             </button>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                        <!-- List Murid Bimbingan -->
-                        <div class="lg:col-span-5 bg-white rounded-3xl p-5 shadow-card">
-                            <h3 class="text-base font-extrabold text-slate-800 mb-4">Daftar Murid Bimbingan</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card space-y-4">
+                            <h3 class="text-base font-extrabold text-slate-800">Daftar Murid Bimbingan</h3>
                             <div id="wali-students-list" class="space-y-3"></div>
                         </div>
-                        <!-- Log Pendampingan -->
-                        <div class="lg:col-span-7 bg-white rounded-3xl p-5 shadow-card">
-                            <h3 class="text-base font-extrabold text-slate-800 mb-4">Riwayat Log Pendampingan</h3>
+                        <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-card space-y-4">
+                            <h3 class="text-base font-extrabold text-slate-800">Log Pendampingan</h3>
                             <div id="wali-logs-list" class="space-y-3"></div>
                         </div>
                     </div>
@@ -1279,15 +1160,48 @@
             showToast('TP berhasil dihapus', 'info');
         }
 
-        function showToast(msg, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const color = type === 'error' ? 'bg-rose-500' : type === 'info' ? 'bg-indigo-600' : 'bg-emerald-500';
-            const el = document.createElement('div');
-            el.className = `toast-anim pointer-events-auto flex items-center gap-2.5 ${color} text-white px-4 py-3 rounded-2xl shadow-lg text-xs font-bold`;
-            el.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4"></i><span>${msg}</span>`;
-            container.appendChild(el);
-            lucide.createIcons();
-            setTimeout(() => el.remove(), 3000);
+        function importBulkTPFromPaste() {
+            const ta = document.getElementById('bulk-tp-paste');
+            if (!ta) return;
+            const raw = ta.value.trim();
+            if (!raw) return showToast('Tempelkan teks Lingkup Materi & daftar TP terlebih dahulu', 'error');
+
+            const grade = document.getElementById('cptp-grade-select').value;
+            const sem = document.getElementById('cptp-semester-select').value;
+            const obj = getCpTpObj(grade, sem);
+
+            const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            let currentLM = 'Umum / Belum Dikelompokkan';
+            let added = 0;
+
+            lines.forEach(line => {
+                // Cek apakah baris diawali nomor urut (1. / 1) / - / •) => dianggap sebagai TP
+                const tpMatch = line.match(/^(?:\d+[\.\)\-]|[\-\*•])\s*(.+)$/);
+                if (tpMatch) {
+                    const desc = tpMatch[1].trim();
+                    if (desc) {
+                        const tpNum = obj.tps.length + 1;
+                        obj.tps.push({
+                            id: `tp_${grade}_${sem}_${Date.now()}_${added}`,
+                            lingkup: currentLM,
+                            code: `TP${tpNum}`,
+                            desc
+                        });
+                        added++;
+                    }
+                } else {
+                    // Selain itu dianggap sebagai judul Lingkup Materi
+                    currentLM = line
+                        .replace(/^(?:lingkup\s*materi|lm\s*\d*|bab\s*\d*)\s*[:\-\.]?\s*/i, '')
+                        .trim() || line;
+                }
+            });
+
+            if (!added) return showToast('Tidak ada daftar TP bernomor (1. 2. dst.) yang terdeteksi', 'error');
+            ta.value = '';
+            saveData();
+            renderCPTP();
+            showToast(`${added} TP berhasil disusun & ditambahkan ke Kelas ${gradeLabel(grade)} (${sem})`);
         }
 
         function toggleMobileSidebar() {
